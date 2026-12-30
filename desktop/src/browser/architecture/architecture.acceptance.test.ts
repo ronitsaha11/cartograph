@@ -14,8 +14,10 @@
  * - AC1 (Plane): the first view shows the project groups, `<table>`, and the
  *   hollow `apps/admin`; expanding `apps/api` puts its children inside its
  *   region.
- * - AC2 (AutoGPT): the frontend's 289 request decisions, 0 connected, 224 in
+ * - AC2 (AutoGPT): the frontend's 95 request decisions, 0 connected, 44 in
  *   test paths, and no HTTP aggregate from the frontend to the backend.
+ *   (289 and 224 until main's #300 stopped reading mocks and assertions as
+ *   requests: the 194 that went are MSW handlers and `expect` calls.)
  * - AC4: per-kind conservation, and every analysis edge accounted for, at the
  *   initial cut and over at least 20 scripted expansions, under both filters.
  * - AC5: every member row of every aggregate, paged, is its edge's evidence
@@ -254,16 +256,16 @@ describe.skipIf(SERVERS === undefined)("R-8 acceptance on real repositories", ()
     });
   }, TIMEOUT);
 
-  it.skipIf(!("autogpt" in servers))("AC2 (AutoGPT): 289 requests, 0 connected, 224 in tests; no frontend-to-backend HTTP aggregate", async () => {
+  it.skipIf(!("autogpt" in servers))("AC2 (AutoGPT): 95 requests, 0 connected, 44 in tests; no frontend-to-backend HTTP aggregate", async () => {
     const { server, tree, model, edgesByKind } = await open("autogpt");
     const frontend = model.groupById("/autogpt_platform/frontend")!;
     const backend = model.groupById("/autogpt_platform/backend")!;
     expect(frontend).toBeDefined();
     expect(backend).toBeDefined();
     const figures = requestFigures(frontend.counts.requests);
-    expect(figures.total.total).toBe(289);
+    expect(figures.total.total).toBe(95);
     expect(figures.connected.total).toBe(0);
-    expect(figures.total.test).toBe(224);
+    expect(figures.total.test).toBe(44);
     const sets = [
       canonical(tree.initialCut.expanded),
       expandSet(model, canonical(tree.initialCut.expanded), frontend.index),
@@ -279,7 +281,7 @@ describe.skipIf(SERVERS === undefined)("R-8 acceptance on real repositories", ()
         const view = new CutModel(cut);
         if (view.shownGroups.has(frontend.id)) {
           const called = unconnectedRequests(model, view).find((u) => u.group.id === frontend.id);
-          expect(called?.requests.total).toBe(289);
+          expect(called?.requests.total).toBe(95);
         }
         const false_ = cut.aggregates.filter((a) => a.kind === "http-call" && inside(a.from, frontend.index) && inside(a.to, backend.index));
         expect(false_).toEqual([]);

@@ -345,15 +345,15 @@ describe.skipIf(SERVERS === undefined)("R-9 acceptance on real repositories", ()
 
   // ── Search ───────────────────────────────────────────────────────────
 
-  it("Plane: `get` lists the 64 declarations, each with its NodeId, group path, file and line", { timeout: TIMEOUT }, async () => {
+  it("Plane: `get` lists the 66 declarations, each with its NodeId, group path, file and line", { timeout: TIMEOUT }, async () => {
     const live = await open("plane");
     const scene = live.analysis.scene.nodes;
     const results = searchSymbols(scene, live.nodes, parseQuery("get"));
     const gets = results.filter((r) => r.label === "get");
-    expect(scene.filter((n) => n.label === "get")).toHaveLength(64);
-    expect(gets).toHaveLength(64);
+    expect(scene.filter((n) => n.label === "get")).toHaveLength(66);
+    expect(gets).toHaveLength(66);
     // Exact names first (findNodes' ranking), then the rest.
-    expect(results.slice(0, 64).every((r) => r.label === "get")).toBe(true);
+    expect(results.slice(0, 66).every((r) => r.label === "get")).toBe(true);
     const where = new Map(live.report.nodes.map((n) => [n.id, n]));
     const lines = new Set<string>();
     for (const r of gets) {
@@ -365,16 +365,16 @@ describe.skipIf(SERVERS === undefined)("R-9 acceptance on real repositories", ()
       expect(r.path).toBe(n?.file);
       lines.add(`${n?.file}:${n?.line}`);
     }
-    expect(lines.size).toBe(64);
-    expect(new Set(gets.map((r) => r.id)).size).toBe(64);
+    expect(lines.size).toBe(66);
+    expect(new Set(gets.map((r) => r.id)).size).toBe(66);
     const paths = new Set(gets.map((r) => r.path));
 
     // `get apps/api`: the same names, narrowed to paths containing `apps/api`.
     const narrowed = searchSymbols(scene, live.nodes, parseQuery("get apps/api")).filter((r) => r.label === "get");
     const expected = gets.filter((r) => (where.get(r.id)?.file ?? "").includes("apps/api")).map((r) => r.id).sort((a, b) => a - b);
     expect(narrowed.map((r) => r.id).sort((a, b) => a - b)).toEqual(expected);
-    // Every Plane `get` is under apps/api: the path keeps all 64. Deeper paths narrow, by the same rule.
-    expect(expected.length).toBe(64);
+    // Every Plane `get` is under apps/api: the path keeps all 66. Deeper paths narrow, by the same rule.
+    expect(expected.length).toBe(66);
     const deeper: Record<string, number> = {};
     for (const q of ["apps/api/plane/app", "authentication", "plane/space", "apps/web"]) {
       const got = searchSymbols(scene, live.nodes, parseQuery(`get ${q}`)).filter((r) => r.label === "get").map((r) => r.id).sort((a, b) => a - b);
@@ -382,7 +382,7 @@ describe.skipIf(SERVERS === undefined)("R-9 acceptance on real repositories", ()
       expect(got, q).toEqual(want);
       deeper[q] = got.length;
     }
-    expect(deeper["apps/api/plane/app"]).toBeLessThan(64);
+    expect(deeper["apps/api/plane/app"]).toBeLessThan(66);
 
     // `apps/api`: the project group, first; every group result's parent is its tree parent.
     const groups = searchGroups(live.model, parseQuery("apps/api"));
@@ -743,7 +743,7 @@ describe.skipIf(SERVERS === undefined)("R-9 acceptance on real repositories", ()
     record("gapsAll", out);
   });
 
-  it("AutoGPT: the frontend keeps its 289 unconnected requests, 224 in test paths, by clientFile; folder and file narrow it", { timeout: TIMEOUT }, async () => {
+  it("AutoGPT: the frontend keeps its 95 unconnected requests, 44 in test paths, by clientFile; folder and file narrow it", { timeout: TIMEOUT }, async () => {
     const live = await open("autogpt");
     const decisions = live.report.decisions;
     const refused = decisions.filter((d) => d.status !== "strong" && d.status !== "exact");
@@ -754,12 +754,12 @@ describe.skipIf(SERVERS === undefined)("R-9 acceptance on real repositories", ()
     const frontGroup = live.model.group(front);
     if (frontGroup === undefined) throw new Error("no frontend group");
     const figures = requestFigures(frontGroup.counts.requests);
-    expect(mine).toHaveLength(289);
-    expect(gaps).toHaveLength(289);
+    expect(mine).toHaveLength(95);
+    expect(gaps).toHaveLength(95);
     expect(figures.connected.total).toBe(0);
-    expect(figures.total.test).toBe(224);
+    expect(figures.total.test).toBe(44);
     // Independent: by the report's path.
-    expect(decisions.filter((d) => d.clientFile.startsWith("autogpt_platform/frontend/"))).toHaveLength(289);
+    expect(decisions.filter((d) => d.clientFile.startsWith("autogpt_platform/frontend/"))).toHaveLength(95);
     // Candidates stay inside their decision, unchanged.
     for (const d of gaps) expect(decisions).toContain(d);
     const candidateFiles = new Set(gaps.flatMap((d) => d.candidates.map((c) => c.file)));

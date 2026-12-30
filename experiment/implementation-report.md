@@ -48,7 +48,7 @@
 > token. The binaries listed below are the older ones. To build a package with
 > its checks, run `python experiment/browser-explorer/package.py OUT`.
 
-The commands use the external experiment folder `R=D:/WorkSpace/Projects/cartograph-reviews/2026-11-25-m18-browser-explorer`.
+The commands use the external experiment folder `R=<projects>/cartograph-reviews/2026-11-25-m18-browser-explorer`.
 
 ```powershell
 # 1. Build the front end (desktop/)

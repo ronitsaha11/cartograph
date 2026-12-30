@@ -669,7 +669,7 @@ const DATASET_CHECKS = {
     const fe = "/autogpt_platform/frontend";
     const be = "/autogpt_platform/backend";
     const falseLine = sc.relationships.filter((r) => r.kind === "http-call" && ((r.from.id ?? "").startsWith(fe) && (r.to.id ?? "").startsWith(be)));
-    return { frontendToBackendHttpAggregates: falseLine.length, summaryMentions289: (st.summary ?? "").includes("289"), summary: st.summary };
+    return { frontendToBackendHttpAggregates: falseLine.length, summaryMentions95: (st.summary ?? "").includes("95"), summary: st.summary };
   },
   airflow: (sc, st) => ({ summary: st.summary }),
   readme: () => ({}),

@@ -68,6 +68,29 @@ All are in validation code, and each keeps its assertion.
 Outside the stack, one comment in `desktop/src/browser/api.ts` was corrected
 after the security review.
 
+## Update to the main of 2026-12-30
+
+`main` at `de5160fedcd532cc2ddb0ba8ea92af9c4bf1361b` was merged into the branch.
+The only conflict was one paragraph of `implementation-report.md`. No product code
+of the overview needed a change, and `match --json` gives the same answer as plain
+`main` on all four repositories.
+
+| Repository | Before the merge | After | Why |
+|---|---|---|---|
+| Airflow | 3,400 nodes, 3,794 relationships | 4,691 nodes, 5,842 relationships | `main` resolves more calls and ORM accesses |
+| Plane | 1,919 nodes, 3,084 relationships | 1,948 nodes, 3,190 relationships | The same |
+| AutoGPT | 180 nodes, 162 relationships; 1,091 requests | 188 nodes, 170 relationships; 897 requests | The same; and #300 stopped reading mocks as requests |
+
+Expected values that followed, each still exact:
+
+- **AutoGPT's frontend requests:** 289 with 224 in tests became 95 with 44. All 194
+  that went were compared with the source: they are MSW handlers, `expect` calls and
+  other test helpers. None was added.
+- **Plane's `get`:** 64 declarations became 66. Three gained a node and one lost it.
+- **`navigation_visual.mjs`, AutoGPT:** the scenario opened the gaps of
+  `connect-flow.test.tsx`, whose 10 requests were all mocks. It now uses
+  `settings/billing/__tests__`, which has 25 in two files. The steps are the same.
+
 ## Unchanged by the integration
 
 The Report is still the default view. K = 12 and N = 30 are still provisional.

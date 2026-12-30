@@ -15,7 +15,7 @@ folder). K = 12 and N = 30, provisional.
 | Criterion | Dataset | Previous result | Current result | Status | Evidence |
 |---|---|---|---|---|---|
 | AC1 First view; `packages` open only if K ≥ 12 and N ≥ 18 | Plane | 18 elements, `apps/admin` hollow | The same; 7 elements at N = 17 or K ≤ 11 | Pass at K = 12, N = 30 | live acceptance, API sweep |
-| AC2 Frontend requests stated honestly | AutoGPT | 289 requests, 0 connected, 224 in tests | The same | Pass | live acceptance |
+| AC2 Frontend requests stated honestly | AutoGPT | 289 requests, 0 connected, 224 in tests | The same; 95 and 44 on the main of 2026-12-30 (below) | Pass | live acceptance |
 | AC3 Exactly the 20 top-level groups; over budget only if N < 20 | Airflow | 20 elements | The same; over budget at N = 19, 18, 17 | Pass | live acceptance, API sweep |
 | AC4 Every relationship counted once at every step, both test filters | all four | 6 / 22 / 22 / 22 steps, 0 refused | README 6, AutoGPT 22, Plane 22, Airflow 39 steps, 0 refused | Pass | live acceptance |
 | AC5 Every aggregate opens its members and their evidence | README, AutoGPT, Plane | 6 / 6 / 1,288 rows | The same; Plane in 32 pages | Pass; **Airflow by sample only**, as before | live acceptance, error scenarios |
@@ -86,6 +86,31 @@ click to first frame p50 / p95 / max: 71 / 105 / 169, 147 / 184 / 342 and
 119 / 169 / 225 ms. The spread between runs of the same code is not explained.
 Proposed budget, waiting for the owner: p95 within 250 ms and max within 500 ms.
 `architecture_validation.mjs --mode dense --budget 250:500` checks it.
+
+## Repeated on 2026-12-30, on the main of that day (`de5160f`)
+
+[The integration notes](architecture-overview-integration.md) list what `main`
+changed and the expected values that followed.
+
+| Check | Result |
+|---|---|
+| Live acceptance on the four repositories | 24 of 24 |
+| Browser answers equal the CLI's: README, Plane, AutoGPT, Airflow | 179 / 179 / 179 / 177 checks, 0 failed |
+| Navigation scenarios, 1280×800 and 400×900 | 5 of 5 runs, 0 failed steps |
+| Error and recovery scenarios; WebGL failure | 3 of 3 and 1 of 1 runs, 0 failed |
+| Label scenes on Canvas, four sizes | 217 scenes: 0 overlaps, 0 wrong counts, 0 groups unidentified |
+| Named only in the key, the 215 scenes of all three runs | 1,345 of 8,460 before, 1,345 of 8,445 now (16%) |
+| 400-file folder, three runs, p50 / p95 / max | 131 / 176 / 212, 142 / 191 / 346 and 144 / 183 / 241 ms |
+
+Counted over **all** 217 scenes it is 1,618 of 8,774 (18%), and was 1,637 of 8,827
+(19%) on 2026-12-25. The 16% above leaves out one dense scene that the first run did
+not have, with 273 of its 322 groups only in the key.
+
+Airflow's graph is 38% larger than before. Its Architecture view opened in 1.65 s on
+one run, against 0.92 s on one run of 2026-12-25; Plane went from 0.88 to 0.30 s.
+Single runs vary that much, so neither is a finding. Not repeated: the visual matrix
+with WebGL, the Canvas interactions, the memory runs, and the other repositories'
+interaction timings.
 
 ## Not covered
 

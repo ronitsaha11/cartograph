@@ -53,6 +53,8 @@ desktop/src-tauri/gen/
 dist/
 # M18 browser experiment: the browser build of desktop/ (vite.browser.config.ts).
 dist-browser/
+# The overview renderer's development harness (R-7): vite.overview-lab.config.ts.
+dist-overview-lab/
 *.tsbuildinfo
 
 # ─── macOS ─────────────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-//! R-5 of the Architecture Overview (ADR-0025, proposed): the hierarchical
+//! R-5 of the Architecture Overview (ADR-0025): the hierarchical
 //! geometry and its invariants I1–I6 (13.1 §5.2).
 //!
 //! Every invariant is checked on the emitted `f64` values with **zero

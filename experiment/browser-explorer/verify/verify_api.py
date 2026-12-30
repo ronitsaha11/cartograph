@@ -1,6 +1,6 @@
 """Integration check: the browser API against the CLI's own output.
 
-EXPERIMENTAL (M18; section 8 and the load tests are R-6, ADR-0025 proposed).
+EXPERIMENTAL (M18; section 8 and the load tests are R-6, ADR-0025).
 
 Against a server that is already running, with the JSON that
 `cartograph <repo> --json` printed for the same repository at the same commit:
@@ -56,7 +56,6 @@ import http.client
 import json
 import os
 import random
-import re
 import socket
 import statistics
 import subprocess
@@ -65,6 +64,8 @@ import tempfile
 import threading
 import time
 import urllib.parse
+
+from session import session
 
 # The approved R-6 values (R-6 report, section 12.6). The tree advertises the
 # server's own; section 8 checks that they are these.
@@ -1189,15 +1190,11 @@ def serve(argv):
         text=True,
     )
     try:
-        token = None
-        for _ in range(10):
-            m = re.search(r"#token=([0-9a-f]+)", proc.stdout.readline())
-            if m:
-                token = m.group(1)
-                break
-        if token is None:
-            print("FAIL the server printed no session URL")
+        opened = session(proc)
+        if opened is None:
+            print("FAIL the server printed no link")
             return 1
+        token = opened[1]
         api = Api(f"http://127.0.0.1:{port}", token)
 
         def wait_for(analysis=None):

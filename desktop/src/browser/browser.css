@@ -412,7 +412,14 @@
     height: auto;
   }
   .bx-top { flex-wrap: wrap; padding: 10px 14px; }
-  .bx-nav ul { grid-auto-flow: column; overflow-x: auto; }
+  /* R-10.1: the views wrap onto rows, each group on its own, instead of
+     running off the right edge behind a scrollbar (R-10 L2). */
+  .bx-nav { overflow: visible; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .bx-nav ul { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .bx-nav li { display: contents; }
+  .bx-nav .bx-nav-group { flex-basis: 100%; padding: 6px 10px 2px; }
+  .bx-nav-item { width: auto; padding: 6px 10px; }
+  .bx-nav-note { padding: 6px 10px 0; margin: 0; }
   .bx-main { min-height: 60vh; }
   .bx-canvas-area { position: static; }
   .bx-canvas-wrap { flex: none; height: 58vh; }

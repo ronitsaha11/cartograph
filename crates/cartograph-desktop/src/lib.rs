@@ -41,6 +41,14 @@
 //! decides where anything is drawn. That is RULE 002 and ADR-0001, and it is
 //! the reason the renderer stays swappable.
 //!
+//! # The `ask` feature
+//!
+//! ASK (`ask`), the OS keychain (`keychain`, `credential`) and the AI opt-in
+//! (`optin`) are compiled only with the `ask` feature, which is on by default.
+//! Without it this crate links no HTTP client and no keychain store, so a
+//! client that must be incapable of network egress is so by its dependency
+//! graph, not by a promise not to call something (ADR-0024 section F).
+//!
 //! # State lives in the frontend
 //!
 //! [`Phase`] names the states a session moves through, but this crate does not
@@ -50,13 +58,17 @@
 //! than two that can disagree; keeping the *names* here means both sides use
 //! the same words.
 
+#[cfg(feature = "ask")]
 pub mod ask;
 pub mod blast;
+#[cfg(feature = "ask")]
 pub mod credential;
 pub mod error;
 pub mod evidence;
 pub mod inspect;
+#[cfg(feature = "ask")]
 pub mod keychain;
+#[cfg(feature = "ask")]
 pub mod optin;
 pub mod overview;
 pub mod report;

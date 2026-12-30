@@ -1,6 +1,8 @@
 # ADR-0024 — A browser client served on loopback (experimental)
 
-**Status:** Proposed · 2026-11-25 · Not accepted · Evidence: the M18 browser
+**Status:** Proposed · 2026-11-25 · updated 2026-12-23 · Not accepted · The
+project owner has selected this direction over a Tauri-only one; see
+[what acceptance needs](#status-and-what-acceptance-needs) · Evidence: the M18 browser
 experiment on branch `experiment/m18-browser-explorer` (`experiment/`).
 Would amend [ADR-0005](ADR-0005-local-first-privacy.md) ("no server-side
 features in v1") and the deferral of a web server in `ARCHITECTURE.md` §"Deferred
@@ -8,12 +10,16 @@ technology". Would sit beside [ADR-0016](ADR-0016-desktop-boundary.md) (desktop
 boundary) and [ADR-0020](ADR-0020-mcp-boundary-and-authorization.md) (MCP
 boundary, which rejected loopback HTTP *for MCP*).
 
-> **Nothing in this ADR is accepted architecture.** `ARCHITECTURE.md` is
-> unchanged. The code that motivates it lives in an excluded package
+> **Nothing in this ADR is accepted architecture.** `ARCHITECTURE.md` describes
+> the server as experimental and says so. The code lives in an excluded package
 > (`experiment/browser-explorer/server`), an additive set of
 > `cartograph-desktop` functions, and a separate browser build of the desktop
-> front end. If the owner rejects this ADR, the experiment is deleted with the
-> branch and no accepted component changes.
+> front end. If the owner rejects this ADR, those are removed and no accepted
+> component changes.
+>
+> **Direction, 2026-12-23.** The owner chose the browser client (**A**) over
+> extending only the Tauri application. Choosing a direction is not accepting
+> this ADR.
 
 ## Context
 
@@ -68,9 +74,11 @@ edge, and is preferable before acceptance.
 **C. Loopback with a per-launch session.**
 - Bind `127.0.0.1` only. One repository, fixed in argv. No request names a
   path to analyse.
-- A per-launch random token is delivered in the URL fragment and sent back in
-  the `X-Cartograph-Session` header on every `/api` request. The fragment
-  never reaches a server log or a `Referer`.
+- A per-launch random token is sent in the `X-Cartograph-Session` header on
+  every `/api` request. It is never printed or put in an address. The server
+  prints a link whose fragment holds a code that works once, and the page swaps
+  it for the token (`POST /api/session`). A fragment never reaches a server log
+  or a `Referer`. (Until 2026-12-25 the fragment held the token itself.)
 - Refuse a foreign `Host` (421, against DNS rebinding) and a foreign `Origin`
   (403). Never answer CORS preflight.
 - Strict CSP (`script-src 'self'`, `connect-src 'self'`, `frame-ancestors
@@ -87,12 +95,16 @@ stale one is refused with 409 `staleSelection`. This removes the id race the
 audit found in the Tauri shell, where it is unreachable only because the UI
 serialises requests.
 
-**F. ASK is not exposed.** No AI endpoint, no opt-in write, no keychain
-access. The binary still *links* `ureq` and the keychain stores through
-`cartograph-desktop`. Before acceptance, either `cartograph-desktop` gains a
-feature gate that removes `cartograph-ask`, or the server depends on a smaller
-crate, so that "no egress" holds by dependency graph and not only by not
-calling it.
+**F. ASK is not exposed, and not linked.** No AI endpoint, no opt-in write, no
+keychain access. Until 2026-12-23 the binary still *linked* `ureq` and the
+keychain stores through `cartograph-desktop`, and this section asked for that to
+end before acceptance. **Done:** `cartograph-desktop` has an `ask` feature, on by
+default, that holds `cartograph-ask`, `keyring-core` and the platform stores.
+The Tauri shell keeps it. The server depends on the crate with
+`default-features = false`, so "no egress" holds by dependency graph: its
+lockfile went from 197 packages to 67, with no HTTP client, TLS library or
+keychain store on any target. A test in the server's package reads that lockfile
+and fails if one returns.
 
 ## Alternatives
 
@@ -109,22 +121,28 @@ calling it.
   server crate should be reconsidered.
 - **Only the Tauri app, extended.** Equally possible. The browser build reuses
   the same `GraphView`, `EvidencePanel`, scene builder, search and blast code,
-  so the new views could move into Tauri too. This ADR does not decide
-  between them.
+  so the new views could move into Tauri too. The owner chose the browser
+  direction on 2026-12-23. The Tauri application stays an accepted client, and
+  bringing the overview to it is separate, later work (ADR-0025, R-11).
 
 ## Consequences
 
 - A local listener is a new attack surface that Tauri IPC does not have. The
   session token, Host/Origin checks and fixed repository are the mitigations.
   `experiment/security-validation.md` lists what was tested and what was not.
-- The token comes from the standard library's `RandomState`: 64 hex digits
-  carrying about 128 bits from the operating system. Acceptance should replace
-  it with a direct OS random source. With `--open` the token also appears on
-  the browser's command line, which other local users can read on some
-  systems.
-- A thread per connection with a 10-second read timeout and a 16 KiB head
-  limit. There is no connection cap: a local process can exhaust threads.
-  Acceptable for a loopback developer tool, but recorded.
+- The token is 32 bytes from the operating system's cryptographic random source
+  (`getrandom`), written as 64 hex digits. There is no fallback: if the system
+  cannot supply them, the server prints why and exits before it listens. (Until
+  2026-12-23 it came from the standard library's `RandomState`.)
+- With `--open` the link appears on the command line that opens the browser,
+  which other local users can read on some systems. The operating system's
+  openers take the address only as an argument. Its code works once, so what is
+  left is the moment before the page uses it; whoever is first gets the session,
+  and the page then says the link was used. `--help` says so.
+- A thread per connection, at most 512 at once; a request must arrive within 15
+  seconds, and an unread answer is abandoned. A local process can still occupy
+  every connection and make the server unresponsive while it does. It cannot end
+  the server or read anything.
 - The front end gains an optional `view` prop on `GraphView`, ignored by the
   desktop. Desktop tests and build are unchanged (111 tests pass).
 - New maintenance: a second front-end entry (`browser.html`), a second Vite
@@ -132,9 +150,27 @@ calling it.
 
 ## Status and what acceptance needs
 
-Proposed only. An independent review of the experiment found no critical
-issue; its 18 findings and their disposition are in
-`experiment/security-validation.md`. Acceptance needs the owner's approval,
-a security review of whatever is finally proposed, the dependency-graph fix in **F**, a decision between
-**A** and the Tauri alternative, and an update to `ARCHITECTURE.md` by the
-documented process. Until then nothing from the experiment merges to `main`.
+**Proposed.** Acceptance is the project owner's decision, and has not been made.
+
+| Condition | State on 2026-12-23 |
+|---|---|
+| A decision between **A** and the Tauri alternative | Made: browser |
+| The dependency-graph fix in **F** | Done, and pinned by a test |
+| A direct OS random source for the token | Done |
+| A security review of what is finally proposed | Done by a separate AI agent: no open critical or high finding, two medium findings recorded as residual risks (`experiment/security-validation.md`). It is not a human or third-party audit. **The server has changed since**, on 2026-12-25, and the changes are not reviewed |
+| `ARCHITECTURE.md` updated | Done: the server is described as experimental, with its dependency boundary |
+| Residual risks documented | Done: `experiment/security-validation.md` |
+| The owner accepts those residual risks and this ADR | **Outstanding** |
+
+**Not a condition, still preferable:** a pipeline re-export that removes the
+`cartograph-desktop → cartograph-resolver` edge (**B**). It has not been made.
+
+**Distribution.** Since 2026-12-25 the web interface is built into the program,
+which no longer looks for a folder of the machine that built it.
+`experiment/browser-explorer/package.py` builds a package and checks the packaged
+copy in an empty folder. That makes a package possible. It does not decide that
+there is one, for which platforms, or in what format.
+
+Merging code is not accepting this ADR. The experiment reached `main` in pull
+requests #112 and #157; the second is covered by
+[its own governance record](../governance/PR-157-merge-governance-record.md).

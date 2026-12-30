@@ -1,6 +1,6 @@
 //! The Architecture Overview's first screen: which groups start expanded.
 //!
-//! **Experimental (ADR-0025, proposed; slice R-5).** 13.1 §6 with the R-3.2
+//! **Experimental (ADR-0025; slice R-5).** 13.1 §6 with the R-3.2
 //! rules A and C (§14.3). Computed here, from the tree, so every client shows
 //! the same first screen. No route serves it yet (R-6).
 //!

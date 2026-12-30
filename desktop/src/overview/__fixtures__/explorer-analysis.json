@@ -1,0 +1,255 @@
+{
+  "analysis": 1,
+  "repository": "overview-fixture",
+  "summary": {
+    "files": 11,
+    "failed": 1,
+    "nodes": 15,
+    "edges": 16,
+    "clusters": 5
+  },
+  "scene": {
+    "nodes": [
+      {
+        "id": 13,
+        "x": 0.2618606925178141,
+        "y": 0.04003345515560329,
+        "cluster": 0,
+        "label": "orders",
+        "kind": "table"
+      },
+      {
+        "id": 3,
+        "x": -0.16009361456975185,
+        "y": 0.3444919926194845,
+        "cluster": 1,
+        "label": "list_invoices",
+        "kind": "function"
+      },
+      {
+        "id": 12,
+        "x": 0.3402748487220768,
+        "y": -0.764004058074235,
+        "cluster": 2,
+        "label": "Order",
+        "kind": "class"
+      },
+      {
+        "id": 7,
+        "x": 0.49095919238852953,
+        "y": -0.6326290220665248,
+        "cluster": 2,
+        "label": "get_order",
+        "kind": "function"
+      },
+      {
+        "id": 1,
+        "x": 0.16465241931698898,
+        "y": -0.7918649910966541,
+        "cluster": 2,
+        "label": "list_orders",
+        "kind": "function"
+      },
+      {
+        "id": 14,
+        "x": 0.24547848913389309,
+        "y": -0.9247254860529244,
+        "cluster": 2,
+        "label": "recent_orders",
+        "kind": "function"
+      },
+      {
+        "id": 10,
+        "x": 1.0,
+        "y": 0.9247254860529244,
+        "cluster": 3,
+        "label": "showCart",
+        "kind": "function"
+      },
+      {
+        "id": 9,
+        "x": 0.6736932269284595,
+        "y": 0.6394379288112869,
+        "cluster": 3,
+        "label": "showEverything",
+        "kind": "function"
+      },
+      {
+        "id": 2,
+        "x": 0.6736932269284595,
+        "y": 0.8184718065910073,
+        "cluster": 3,
+        "label": "showInvoices",
+        "kind": "function"
+      },
+      {
+        "id": 0,
+        "x": 0.8413097976640566,
+        "y": 0.5984187129813838,
+        "cluster": 3,
+        "label": "showOrders",
+        "kind": "function"
+      },
+      {
+        "id": 5,
+        "x": -0.6351779369467188,
+        "y": -0.18126713940260172,
+        "cluster": 4,
+        "label": "loadCart",
+        "kind": "function"
+      },
+      {
+        "id": 8,
+        "x": -1.0,
+        "y": 0.001143892124038891,
+        "cluster": 4,
+        "label": "loadInvoices",
+        "kind": "function"
+      },
+      {
+        "id": 6,
+        "x": -0.6351779369467188,
+        "y": 0.001143892124038891,
+        "cluster": 4,
+        "label": "loadOrder",
+        "kind": "function"
+      },
+      {
+        "id": 11,
+        "x": -0.6351779369467188,
+        "y": -0.3636781709292423,
+        "cluster": 4,
+        "label": "openAdmin",
+        "kind": "function"
+      },
+      {
+        "id": 4,
+        "x": -1.0,
+        "y": -0.3636781709292423,
+        "cluster": 4,
+        "label": "probeCart",
+        "kind": "function"
+      }
+    ],
+    "edges": [
+      {
+        "id": 0,
+        "source": 0,
+        "target": 1,
+        "kind": "http-call"
+      },
+      {
+        "id": 1,
+        "source": 2,
+        "target": 3,
+        "kind": "http-call"
+      },
+      {
+        "id": 2,
+        "source": 4,
+        "target": 1,
+        "kind": "http-call"
+      },
+      {
+        "id": 3,
+        "source": 5,
+        "target": 1,
+        "kind": "http-call"
+      },
+      {
+        "id": 4,
+        "source": 5,
+        "target": 1,
+        "kind": "http-call"
+      },
+      {
+        "id": 5,
+        "source": 6,
+        "target": 7,
+        "kind": "http-call"
+      },
+      {
+        "id": 6,
+        "source": 8,
+        "target": 3,
+        "kind": "http-call"
+      },
+      {
+        "id": 7,
+        "source": 9,
+        "target": 0,
+        "kind": "call"
+      },
+      {
+        "id": 8,
+        "source": 9,
+        "target": 2,
+        "kind": "call"
+      },
+      {
+        "id": 9,
+        "source": 10,
+        "target": 5,
+        "kind": "call"
+      },
+      {
+        "id": 10,
+        "source": 11,
+        "target": 0,
+        "kind": "call"
+      },
+      {
+        "id": 11,
+        "source": 12,
+        "target": 13,
+        "kind": "queries"
+      },
+      {
+        "id": 12,
+        "source": 14,
+        "target": 12,
+        "kind": "orm-access"
+      },
+      {
+        "id": 13,
+        "source": 1,
+        "target": 12,
+        "kind": "orm-access"
+      },
+      {
+        "id": 14,
+        "source": 7,
+        "target": 12,
+        "kind": "orm-access"
+      },
+      {
+        "id": 15,
+        "source": 1,
+        "target": 14,
+        "kind": "call"
+      }
+    ],
+    "clusters": [
+      {
+        "id": 0,
+        "label": "<Table>"
+      },
+      {
+        "id": 1,
+        "label": "services/billing/billing"
+      },
+      {
+        "id": 2,
+        "label": "services/orders/orders"
+      },
+      {
+        "id": 3,
+        "label": "web/admin/src"
+      },
+      {
+        "id": 4,
+        "label": "web/shop/src"
+      }
+    ]
+  }
+}

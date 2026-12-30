@@ -1,0 +1,877 @@
+{
+  "analysis": 1,
+  "expanded": [
+    2,
+    6,
+    7,
+    9,
+    10,
+    17,
+    18,
+    20
+  ],
+  "expandAll": false,
+  "tests": "exclude",
+  "elements": [
+    {
+      "type": "group",
+      "id": "/docs"
+    },
+    {
+      "type": "group",
+      "id": "/services/billing"
+    },
+    {
+      "type": "group",
+      "id": "/services/orders/orders/models.py"
+    },
+    {
+      "type": "group",
+      "id": "/web/admin"
+    },
+    {
+      "type": "group",
+      "id": "/web/shop/src/cart.test.ts"
+    },
+    {
+      "type": "group",
+      "id": "/web/shop/src/links.ts"
+    },
+    {
+      "type": "group",
+      "id": "<table>"
+    },
+    {
+      "type": "symbol",
+      "id": 1
+    },
+    {
+      "type": "symbol",
+      "id": 5
+    },
+    {
+      "type": "symbol",
+      "id": 6
+    },
+    {
+      "type": "symbol",
+      "id": 7
+    },
+    {
+      "type": "symbol",
+      "id": 8
+    }
+  ],
+  "contexts": [
+    {
+      "group": "/services/orders/orders/views.py",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 0,
+        "py": 1,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/shop/src/cart.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 4,
+          "test": 0,
+          "nonTest": 4,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "call|g/web/admin|n5",
+      "kind": "call",
+      "from": {
+        "type": "group",
+        "id": "/web/admin"
+      },
+      "to": {
+        "type": "symbol",
+        "id": 5
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "call|g/web/shop/src/links.ts|g/web/admin",
+      "kind": "call",
+      "from": {
+        "type": "group",
+        "id": "/web/shop/src/links.ts"
+      },
+      "to": {
+        "type": "group",
+        "id": "/web/admin"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "call|n1|g/services/orders/orders/models.py",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 1
+      },
+      "to": {
+        "type": "group",
+        "id": "/services/orders/orders/models.py"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "http-call|g/web/admin|g/services/billing",
+      "kind": "http-call",
+      "from": {
+        "type": "group",
+        "id": "/web/admin"
+      },
+      "to": {
+        "type": "group",
+        "id": "/services/billing"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "http-call|g/web/admin|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "group",
+        "id": "/web/admin"
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "http-call|n5|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 5
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "count": 2,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 2,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 2
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n6|n7",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 6
+      },
+      "to": {
+        "type": "symbol",
+        "id": 7
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.64000005,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n8|g/services/billing",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 8
+      },
+      "to": {
+        "type": "group",
+        "id": "/services/billing"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "orm-access|n1|g/services/orders/orders/models.py",
+      "kind": "orm-access",
+      "from": {
+        "type": "symbol",
+        "id": 1
+      },
+      "to": {
+        "type": "group",
+        "id": "/services/orders/orders/models.py"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "orm-access|n7|g/services/orders/orders/models.py",
+      "kind": "orm-access",
+      "from": {
+        "type": "symbol",
+        "id": 7
+      },
+      "to": {
+        "type": "group",
+        "id": "/services/orders/orders/models.py"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "queries|g/services/orders/orders/models.py|g%3Ctable%3E",
+      "kind": "queries",
+      "from": {
+        "type": "group",
+        "id": "/services/orders/orders/models.py"
+      },
+      "to": {
+        "type": "group",
+        "id": "<table>"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 1,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": false
+    }
+  ],
+  "hiddenRelationships": [
+    {
+      "id": "http-call|g/web/shop/src/cart.test.ts|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "group",
+        "id": "/web/shop/src/cart.test.ts"
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "hidden": 1,
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 1,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "reason": "test-filter"
+    }
+  ],
+  "summary": {
+    "perKind": [
+      {
+        "kind": "call",
+        "total": 5,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 3,
+        "internal": 2
+      },
+      {
+        "kind": "http-call",
+        "total": 7,
+        "testInvolved": 1,
+        "excluded": 1,
+        "aggregated": 6,
+        "internal": 0
+      },
+      {
+        "kind": "orm-access",
+        "total": 3,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 2,
+        "internal": 1
+      },
+      {
+        "kind": "queries",
+        "total": 1,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 1,
+        "internal": 0
+      }
+    ],
+    "internal": [
+      {
+        "element": {
+          "type": "group",
+          "id": "/services/orders/orders/models.py"
+        },
+        "kind": "orm-access",
+        "count": 1,
+        "hidden": 0,
+        "testInvolved": 0,
+        "classes": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 1,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        },
+        "hiddenClasses": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 0,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        }
+      },
+      {
+        "element": {
+          "type": "group",
+          "id": "/web/admin"
+        },
+        "kind": "call",
+        "count": 2,
+        "hidden": 0,
+        "testInvolved": 0,
+        "classes": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 2,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        },
+        "hiddenClasses": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 0,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        }
+      }
+    ]
+  }
+}

@@ -10,8 +10,10 @@
 
 | Rule | Detail |
 |---|---|
-| Token | Printed once at start, as `http://127.0.0.1:PORT/#token=<64 hex>`. The page moves it from the fragment into `sessionStorage` and removes it from the address bar. |
-| `X-Cartograph-Session: <token>` | Required on every `/api/*` request, or 401 `no-session`. |
+| Link | Printed at start as `http://127.0.0.1:PORT/#link=<64 hex>`, and again for each Enter pressed in the terminal, which ends the one before. The code works once. The page takes it from the fragment, which it clears. |
+| `POST /api/session` | With `X-Cartograph-Link: <code>`: `200 {"token": "<64 hex>"}` the first time, which ends the code; then, or for any other code, 401 `used-link`. The one `/api` request that needs no token. The page keeps the token in `sessionStorage`. |
+| Token | Made at start. Never printed and never in an address. |
+| `X-Cartograph-Session: <token>` | Required on every other `/api/*` request, or 401 `no-session`. |
 | `Host` | Must be `127.0.0.1:PORT` or `localhost:PORT`, on every request (static files included), or 421 `wrong-host`. |
 | `Origin` | If present on `/api/*`, it must be `http://127.0.0.1:PORT` or `http://localhost:PORT`, or 403 `cross-origin`. CORS preflight is never answered. |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy: same-origin`, `X-Frame-Options: DENY`, and `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'` |
@@ -27,13 +29,13 @@
 | Status | Kinds |
 |---|---|
 | 400 | `bad-request` (a missing, malformed or, on the overview routes, unknown or repeated parameter; or a request head the reader refuses); `selection-too-long`; `cutTooLarge`, `cutTooDense`, `invalidCut`, `invalidMembersQuery` |
-| 401 | `no-session` |
+| 401 | `no-session`, `used-link` |
 | 403 | `cross-origin` |
 | 404 | `not-found` (endpoint, static file); `unknownEdge`, `unknownNode`, `unknownGroup`; `notFound` (source not cited, outside the root, or missing) |
 | 405 | `method` |
 | 409 | `staleSelection`, `noAnalysis`; `noOverview`, `repositoryTooWide`, `repositoryTooDense`, `overviewTooLarge` |
 | 421 | `wrong-host` |
-| 500 | `internal` (a server or desktop defect), `no-assets` (`dist-browser` not built) |
+| 500 | `internal` (a server or desktop defect), `no-assets` (a program built without the web interface, or an `--assets` folder that cannot be read) |
 | 503 | `busy` (overview routes only), with `Retry-After: 1` |
 
 - **R-6 change on every route.** A desktop `internal` error is now 500 on the existing routes too. It was 400, by the mapping's default arm. No existing route's status, body or headers change otherwise; the existing routes keep their lenient parser, where the last of a repeated parameter wins and unknown parameters are ignored.
@@ -149,7 +151,7 @@ The existing `BlastPayload`:
 
 ## Architecture Overview (R-6, experimental)
 
-> **Experimental.** These routes implement R-6 (`R-6-api-design.md` §12.6, decisions R6-D1 to R6-D16) over the R-4 desktop API. ADR-0024 and ADR-0025 remain **Proposed**. Nothing here is a stable interface.
+> **Experimental.** These routes implement R-6 (`R-6-api-design.md` §12.6, decisions R6-D1 to R6-D16) over the R-4 desktop API. [ADR-0025](../docs/adr/ADR-0025-aggregate-architecture-overview.md) is **Accepted** (2026-12-23); [ADR-0024](../docs/adr/ADR-0024-browser-client-on-loopback.md), which covers the server these routes run on, remains **Proposed**. Nothing here is a stable interface.
 
 Three routes, all `GET` and all subject to the session rules above:
 

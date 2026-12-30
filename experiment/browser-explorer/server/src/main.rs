@@ -12,9 +12,12 @@
 //!   connect.
 //! - **One repository.** The path is fixed at start. No request names a path
 //!   to analyse, so the API cannot be pointed at another folder.
-//! - **A per-launch token.** Every `/api` request must carry the token printed
-//!   in the URL fragment (`#token=…`). A fragment is never sent to a server and
-//!   never appears in a `Referer`, so the token reaches only the page.
+//! - **A per-launch token.** Every `/api` request must carry it. It is never
+//!   printed, put in an address or passed to another program. The page gets it
+//!   once, in exchange for the code in the link this server prints
+//!   (`#link=…`), and that ends the code: a link left in a terminal, a process
+//!   list or a browser's history opens nothing after its first use. The code
+//!   is in the fragment, which is never sent to a server or in a `Referer`.
 //! - **No cross-origin use.** The token travels in a custom header, which a
 //!   cross-origin page cannot send without a CORS preflight this server never
 //!   approves. A `Host` header other than this listener's is refused, which
@@ -25,7 +28,8 @@
 //!   analysis does not cite.
 //! - **No absolute paths out.** Payloads carry the repository's display name
 //!   and repository-relative paths only.
-//! - **No network egress.** ASK is not exposed; nothing here calls out.
+//! - **No network egress.** ASK is not exposed and not linked: this binary's
+//!   dependency graph holds no HTTP client and no keychain store.
 //!
 //! It adds no analysis: every graph, decision, trace, blast radius and piece
 //! of evidence comes from `cartograph-desktop`, which takes it from the core.
@@ -33,7 +37,8 @@
 use std::collections::{HashMap, VecDeque};
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -48,6 +53,18 @@ use cartograph_desktop::{blast, inspect, session, source, trace};
 
 const MAX_HEAD: usize = 16 * 1024;
 const MAX_BODY: usize = 1024;
+
+/// At most this many connections are served at once, one thread each. One more
+/// is closed unanswered. A browser opens about six; the rest is room for
+/// several tabs and tools.
+const MAX_CONNECTIONS: usize = 512;
+/// The longest one read of a request waits for bytes.
+const READ_WAIT: Duration = Duration::from_secs(10);
+/// The longest a whole request, head and body, may take to arrive, so a client
+/// that sends a byte at a time does not hold its thread.
+const REQUEST_DEADLINE: Duration = Duration::from_secs(15);
+/// The longest one write waits for a client that does not read its answer.
+const WRITE_WAIT: Duration = Duration::from_secs(30);
 
 /// The longest request target (path and query, raw bytes) the three overview
 /// routes accept (**experimental**, R-6; R6-D10). It sits inside the
@@ -85,6 +102,18 @@ fn main() {
             std::process::exit(1);
         }
     };
+    // Before anything listens: without a secure token there is no session to
+    // protect the API with, so the server does not start.
+    let (token, code) = match token().and_then(|t| Ok((t, token()?))) {
+        Ok(made) => made,
+        Err(error) => {
+            eprintln!(
+                "cartograph-serve: the operating system gave no secure random bytes, \
+                 so no session token can be made: {error}"
+            );
+            std::process::exit(1);
+        }
+    };
     let listener = match TcpListener::bind(("127.0.0.1", args.port)) {
         Ok(listener) => listener,
         Err(error) => {
@@ -99,7 +128,8 @@ fn main() {
     let shared = Arc::new(Shared {
         name: repository.display_name().to_owned(),
         repository,
-        token: token(),
+        token,
+        link: Mutex::new(Some(code.clone())),
         port,
         assets: args.assets,
         state: Mutex::new(State::default()),
@@ -109,38 +139,101 @@ fn main() {
 
     start_analysis(&shared);
 
-    let url = format!("http://127.0.0.1:{port}/#token={}", shared.token);
+    let url = link_url(port, &code);
     println!(
         "Cartograph browser explorer (experimental) for {}",
         shared.name
     );
     println!("Open: {url}");
+    println!("The link works once. For another, press Enter here.");
     println!("Listening on 127.0.0.1:{port} only. Press Ctrl+C to stop.");
     if args.open {
         open_browser(&url);
     }
+    let asked = Arc::clone(&shared);
+    // Without the thread, or once the input ends, there is only the first link.
+    let _ = std::thread::Builder::new().spawn(move || give_links(&asked));
 
+    serve_connections(&listener, &shared, MAX_CONNECTIONS);
+}
+
+fn link_url(port: u16, code: &str) -> String {
+    format!("http://127.0.0.1:{port}/#link={code}")
+}
+
+/// Prints a new link for each line typed. The one before it stops working.
+fn give_links(shared: &Shared) {
+    for _ in std::io::stdin().lines().map_while(Result::ok) {
+        let Ok(code) = token() else {
+            eprintln!("cartograph-serve: the operating system gave no secure random bytes.");
+            continue;
+        };
+        let url = link_url(shared.port, &code);
+        *shared.link.lock().unwrap_or_else(PoisonError::into_inner) = Some(code);
+        // Not `println!`, which panics once nobody reads the output.
+        let _ = writeln!(std::io::stdout(), "Open: {url}");
+    }
+}
+
+/// Accepts connections for as long as the listener lives: one thread each, at
+/// most `most` at a time.
+///
+/// A connection past the limit, or one the system has no thread for, is
+/// closed. Neither ends the server.
+fn serve_connections(listener: &TcpListener, shared: &Arc<Shared>, most: usize) {
+    let open = Arc::new(AtomicUsize::new(0));
     for stream in listener.incoming() {
         let Ok(stream) = stream else { continue };
-        let shared = Arc::clone(&shared);
-        std::thread::spawn(move || {
+        let Some(place) = Place::take(&open, most) else {
+            continue;
+        };
+        let shared = Arc::clone(shared);
+        // On an error the closure, and with it the stream and the place, is
+        // dropped: the connection closes and its place is free again.
+        let _ = std::thread::Builder::new().spawn(move || {
+            let _place = place;
             let _ = handle(stream, &shared);
         });
+    }
+}
+
+/// One connection's place among those served at once, given back on drop, so
+/// a panic in a handler gives it back too.
+struct Place(Arc<AtomicUsize>);
+
+impl Place {
+    fn take(open: &Arc<AtomicUsize>, most: usize) -> Option<Self> {
+        // Only the accepting thread adds, so the limit cannot be overrun.
+        if open.load(Ordering::Acquire) >= most {
+            return None;
+        }
+        open.fetch_add(1, Ordering::AcqRel);
+        Some(Self(Arc::clone(open)))
+    }
+}
+
+impl Drop for Place {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::AcqRel);
     }
 }
 
 const USAGE: &str = "usage: cartograph-serve [--open] [--port N] [--assets DIR] [REPOSITORY]
 
   REPOSITORY  the folder to analyse (default: the current directory)
-  --open      open the explorer in the default browser
+  --open      open the explorer in the default browser. This puts the link on
+              a command line, which other users of a shared machine may be able
+              to read until the page has used it, a moment later; there, leave
+              it out and open the link yourself
   --port N    listen on 127.0.0.1:N (default: a free port)
-  --assets    the built web interface (default: desktop/dist-browser)";
+  --assets    serve the web interface from this folder instead of the one in
+              this program";
 
 struct Args {
     repository: PathBuf,
     open: bool,
     port: u16,
-    assets: PathBuf,
+    assets: Assets,
 }
 
 impl Args {
@@ -149,10 +242,7 @@ impl Args {
             repository: PathBuf::from("."),
             open: false,
             port: 0,
-            assets: PathBuf::from(concat!(
-                env!("CARGO_MANIFEST_DIR"),
-                "/../../../desktop/dist-browser"
-            )),
+            assets: Assets::BuiltIn,
         };
         while let Some(arg) = raw.next() {
             match arg.as_str() {
@@ -162,7 +252,8 @@ impl Args {
                     args.port = value.parse().map_err(|_| "--port needs a number")?;
                 }
                 "--assets" => {
-                    args.assets = PathBuf::from(raw.next().ok_or("--assets needs a folder")?);
+                    args.assets =
+                        Assets::Folder(raw.next().ok_or("--assets needs a folder")?.into());
                 }
                 "-h" | "--help" => return Err("help".into()),
                 other if other.starts_with('-') => return Err(format!("unknown option {other}")),
@@ -173,13 +264,25 @@ impl Args {
     }
 }
 
+/// The web interface: each file's path and contents.
+static INTERFACE: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/interface.rs"));
+
+/// Where the web interface is served from.
+enum Assets {
+    /// [`INTERFACE`], which `build.rs` puts in the program.
+    BuiltIn,
+    Folder(PathBuf),
+}
+
 /// Everything a request handler may read.
 struct Shared {
     repository: ValidatedRepository,
     name: String,
     token: String,
+    /// The code of the last link given out, until a page uses it.
+    link: Mutex<Option<String>>,
     port: u16,
-    assets: PathBuf,
+    assets: Assets,
     state: Mutex<State>,
     /// The overview limits (**experimental**, R-6). Always
     /// [`OverviewLimits::DEFAULT`] when serving; tests pass small ones.
@@ -250,7 +353,7 @@ fn start_analysis(shared: &Arc<Shared>) -> AnalysisId {
         id
     };
     let worker = Arc::clone(shared);
-    std::thread::spawn(move || {
+    let started = std::thread::Builder::new().spawn(move || {
         // A panic inside the analysis must not leave the server reporting
         // "running" for ever: it becomes a failed analysis instead.
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -277,7 +380,36 @@ fn start_analysis(shared: &Arc<Shared>) -> AnalysisId {
             Err(error) => state.failure = Some((id, error)),
         }
     });
+    // It never ran, so nothing else will say it is over.
+    if started.is_err() {
+        let mut state = shared.state.lock().unwrap_or_else(PoisonError::into_inner);
+        state.running = None;
+        let error = DesktopError::internal("the system could not start a thread for the analysis");
+        state.failure = Some((id, error));
+    }
     id
+}
+
+/// The session token, for the code in a link not used before. That ends the
+/// code. A wrong one ends nothing: guessing 256 bits is no threat, and an
+/// attempt must not lock the user out.
+fn redeem(shared: &Shared, code: &str) -> Response {
+    let mut link = shared.link.lock().unwrap_or_else(PoisonError::into_inner);
+    if !link
+        .as_ref()
+        .is_some_and(|l| same(code.as_bytes(), l.as_bytes()))
+    {
+        return Response::error(
+            401,
+            "used-link",
+            "This link has been used, or is not the last one given.",
+        );
+    }
+    *link = None;
+    Response::json(
+        200,
+        serde_json::json!({ "token": shared.token }).to_string(),
+    )
 }
 
 struct Request {
@@ -346,27 +478,44 @@ const fn desktop_status(kind: DesktopErrorKind) -> u16 {
 }
 
 fn handle(mut stream: TcpStream, shared: &Arc<Shared>) -> std::io::Result<()> {
-    stream.set_read_timeout(Some(Duration::from_secs(10)))?;
-    let response = match read_request(&mut stream) {
+    stream.set_write_timeout(Some(WRITE_WAIT))?;
+    let response = match read_request(&mut stream, Instant::now() + REQUEST_DEADLINE) {
         Ok(request) => route(&request, shared),
         Err(message) => Response::error(400, "bad-request", message),
     };
     write_response(&mut stream, &response)
 }
 
-fn read_request(stream: &mut TcpStream) -> Result<Request, &'static str> {
+/// One read that waits at most [`READ_WAIT`], and never past `deadline`.
+fn read_some(
+    stream: &mut TcpStream,
+    chunk: &mut [u8],
+    deadline: Instant,
+) -> std::io::Result<usize> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err(std::io::ErrorKind::TimedOut.into());
+    }
+    stream.set_read_timeout(Some(left.min(READ_WAIT)))?;
+    stream.read(chunk)
+}
+
+fn read_request(stream: &mut TcpStream, deadline: Instant) -> Result<Request, &'static str> {
     let mut buffer = Vec::with_capacity(1024);
     let mut chunk = [0_u8; 1024];
     let head_end = loop {
-        let read = stream.read(&mut chunk).map_err(|_| "unreadable request")?;
+        let read = read_some(stream, &mut chunk, deadline).map_err(|_| "unreadable request")?;
         if read == 0 {
             return Err("incomplete request");
         }
         buffer.extend_from_slice(&chunk[..read]);
-        if let Some(at) = find(&buffer, b"\r\n\r\n") {
+        let end = find(&buffer, b"\r\n\r\n");
+        if let Some(at) = end
+            && at + 4 <= MAX_HEAD
+        {
             break at;
         }
-        if buffer.len() > MAX_HEAD {
+        if end.is_some() || buffer.len() > MAX_HEAD {
             return Err("request head too large");
         }
     };
@@ -376,13 +525,21 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, &'static str> {
     let mut parts = request_line.split(' ');
     let method = parts.next().ok_or("no method")?.to_owned();
     let target = parts.next().ok_or("no target")?;
+    if !matches!(parts.next(), Some("HTTP/1.1" | "HTTP/1.0")) || parts.next().is_some() {
+        return Err("malformed request line");
+    }
     let mut headers = HashMap::new();
     for line in lines {
         if let Some((name, value)) = line.split_once(':') {
             let name = name.trim().to_ascii_lowercase();
-            // Two Host (or length) headers leave the request ambiguous; a
+            // Two of any header a check reads leave the request ambiguous; a
             // browser never sends that, so it is refused rather than guessed.
-            if headers.contains_key(&name) && matches!(name.as_str(), "host" | "content-length") {
+            if headers.contains_key(&name)
+                && matches!(
+                    name.as_str(),
+                    "host" | "content-length" | "origin" | "x-cartograph-session"
+                )
+            {
                 return Err("duplicate header");
             }
             headers.insert(name, value.trim().to_owned());
@@ -407,9 +564,8 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, &'static str> {
     }
     let mut have = buffer.len() - (head_end + 4);
     while have < length {
-        let read = stream
-            .read(&mut chunk)
-            .map_err(|_| "unreadable request body")?;
+        let read =
+            read_some(stream, &mut chunk, deadline).map_err(|_| "unreadable request body")?;
         if read == 0 {
             return Err("incomplete request body");
         }
@@ -460,6 +616,10 @@ fn route(request: &Request, shared: &Arc<Shared>) -> Response {
             if !allowed.iter().any(|o| o == origin) {
                 return Response::error(403, "cross-origin", "Cross-origin requests are refused.");
             }
+        }
+        if (request.method.as_str(), api) == ("POST", "session") {
+            let code = request.headers.get("x-cartograph-link");
+            return redeem(shared, code.map_or("", String::as_str));
         }
         let presented = request
             .headers
@@ -569,7 +729,7 @@ fn api_route(
 }
 
 // ---------------------------------------------------------------------------
-// The Architecture Overview routes (**experimental**, ADR-0025 proposed, R-6).
+// The Architecture Overview routes (**experimental**, ADR-0025, R-6).
 //
 // Each route is: the security checks (in `route`), the raw-target check, the
 // strict parameter parser, the cheap checks (`prepare_*`, in
@@ -1271,57 +1431,71 @@ fn to_json(value: &impl serde::Serialize) -> String {
     serde_json::to_string(value).unwrap_or_default()
 }
 
-/// Serves a file from the built interface, and only from there.
-fn static_file(assets: &Path, path: &str) -> Response {
-    // The browser build's entry is `browser.html` (the desktop's `index.html`
-    // is a different build); `/` serves whichever the folder holds.
-    let relative = if path == "/" {
-        if assets.join("index.html").is_file() {
-            "index.html"
-        } else {
-            "browser.html"
-        }
-    } else {
-        path.trim_start_matches('/')
-    };
-    if relative
-        .split('/')
-        .any(|part| part == ".." || part.is_empty())
-        || relative.contains('\\')
+/// Serves a file from the web interface, and only from there.
+fn static_file(assets: &Assets, path: &str) -> Response {
+    let relative = path.trim_start_matches('/');
+    if path != "/"
+        && (relative
+            .split('/')
+            .any(|part| part == ".." || part.is_empty())
+            // A drive, a device or an alternate data stream. No built file has
+            // one, and an absolute path would replace the folder in the join.
+            || relative.contains(['\\', ':']))
     {
         return Response::error(404, "not-found", "No such file.");
     }
-    let Ok(root) = assets.canonicalize() else {
-        return Response::error(
-            500,
-            "no-assets",
-            "The web interface has not been built: run `npm run build:browser` in desktop/.",
-        );
+    // The browser build's entry is `browser.html` (the desktop's `index.html`
+    // is a different build); `/` serves whichever there is.
+    let entries: &[&str] = if path == "/" {
+        &["index.html", "browser.html"]
+    } else {
+        &[relative]
     };
-    let Ok(full) = root.join(relative).canonicalize() else {
+    let found = match assets {
+        Assets::BuiltIn if INTERFACE.is_empty() => {
+            return Response::error(
+                500,
+                "no-assets",
+                "This build has no web interface: run `npm run build:browser` in desktop/ and \
+                 build it again, or name a built one with --assets.",
+            );
+        }
+        Assets::BuiltIn => entries
+            .iter()
+            .find_map(|entry| INTERFACE.iter().find(|(name, _)| name == entry))
+            .map(|(name, body)| (*name, body.to_vec())),
+        Assets::Folder(folder) => {
+            let Ok(root) = folder.canonicalize() else {
+                return Response::error(500, "no-assets", "The --assets folder cannot be read.");
+            };
+            entries.iter().find_map(|entry| {
+                let full = root.join(entry).canonicalize().ok()?;
+                let inside = full.starts_with(&root) && full.is_file();
+                Some((*entry, std::fs::read(full).ok().filter(|_| inside)?))
+            })
+        }
+    };
+    let Some((name, body)) = found else {
         return Response::error(404, "not-found", "No such file.");
     };
-    if !full.starts_with(&root) || !full.is_file() {
-        return Response::error(404, "not-found", "No such file.");
+    Response {
+        status: 200,
+        content_type: content_type(name),
+        body,
+        retry_after: None,
     }
-    let content_type = match full.extension().and_then(|e| e.to_str()) {
-        Some("html") => "text/html; charset=utf-8",
-        Some("js") => "text/javascript; charset=utf-8",
-        Some("css") => "text/css; charset=utf-8",
-        Some("svg") => "image/svg+xml",
-        Some("png") => "image/png",
-        Some("json") => "application/json",
-        Some("woff2") => "font/woff2",
+}
+
+fn content_type(name: &str) -> &'static str {
+    match name.rsplit_once('.').map_or("", |(_, extension)| extension) {
+        "html" => "text/html; charset=utf-8",
+        "js" => "text/javascript; charset=utf-8",
+        "css" => "text/css; charset=utf-8",
+        "svg" => "image/svg+xml",
+        "png" => "image/png",
+        "json" => "application/json",
+        "woff2" => "font/woff2",
         _ => "application/octet-stream",
-    };
-    match std::fs::read(&full) {
-        Ok(body) => Response {
-            status: 200,
-            content_type,
-            body,
-            retry_after: None,
-        },
-        Err(_) => Response::error(404, "not-found", "No such file."),
     }
 }
 
@@ -1383,6 +1557,10 @@ fn percent_decode(text: &str) -> Option<String> {
         match bytes[i] {
             b'%' => {
                 let hex = text.get(i + 1..i + 3)?;
+                // `from_str_radix` alone would also take a sign: `%+f`.
+                if !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    return None;
+                }
                 out.push(u8::from_str_radix(hex, 16).ok()?);
                 i += 3;
             }
@@ -1411,29 +1589,29 @@ fn same(a: &[u8], b: &[u8]) -> bool {
     a.iter().zip(b).fold(0_u8, |acc, (x, y)| acc | (x ^ y)) == 0
 }
 
-/// A per-launch token: 64 hex digits, but **about 128 bits of entropy**.
+/// The token's length in random bytes: 256 bits.
+const TOKEN_BYTES: usize = 32;
+
+/// A per-launch token: 32 bytes from the operating system's cryptographic
+/// random source, as 64 lowercase hex digits.
 ///
-/// From the standard library's `RandomState`: one per-thread key seeded from
-/// the operating system's random source, whose first half is incremented for
-/// each new `RandomState`, so four hashes stretch one 128-bit secret rather
-/// than drawing four. No crate is added for it. Mixed with the clock and the
-/// process id so two launches differ even if a platform seeded poorly.
-/// Proposed ADR-0024 asks for a direct OS random source before acceptance.
-fn token() -> String {
+/// There is no fallback. When the operating system cannot supply the bytes
+/// this is an error, and `main` stops before it listens.
+fn token() -> Result<String, getrandom::Error> {
+    token_from(getrandom::fill)
+}
+
+/// [`token`] over a given source, so its failure can be tested. The bytes are
+/// read only after the source reports success.
+fn token_from<E>(fill: impl FnOnce(&mut [u8]) -> Result<(), E>) -> Result<String, E> {
     use std::fmt::Write as _;
-    use std::hash::{BuildHasher, Hasher};
-    let nanos = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_nanos());
-    let mut out = String::with_capacity(64);
-    for i in 0_u64..4 {
-        let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
-        hasher.write_u64(i);
-        hasher.write_u128(nanos);
-        hasher.write_u32(std::process::id());
-        let _ = write!(out, "{:016x}", hasher.finish());
+    let mut bytes = [0_u8; TOKEN_BYTES];
+    fill(&mut bytes)?;
+    let mut out = String::with_capacity(2 * TOKEN_BYTES);
+    for byte in bytes {
+        let _ = write!(out, "{byte:02x}");
     }
-    out
+    Ok(out)
 }
 
 fn open_browser(url: &str) {
@@ -1454,6 +1632,7 @@ fn open_browser(url: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::Path;
 
     #[test]
     fn a_query_is_percent_decoded() {
@@ -1463,6 +1642,8 @@ mod tests {
         assert!(!q.contains_key("x"));
         assert_eq!(percent_decode("%zz"), None);
         assert_eq!(percent_decode("%2"), None);
+        assert_eq!(percent_decode("%+f"), None);
+        assert_eq!(percent_decode("%é"), None);
     }
 
     #[test]
@@ -1474,10 +1655,62 @@ mod tests {
 
     #[test]
     fn two_tokens_differ_and_are_64_hex_digits() {
-        let (a, b) = (token(), token());
-        assert_eq!(a.len(), 64);
-        assert!(a.chars().all(|c| c.is_ascii_hexdigit()));
+        let (a, b) = (token().expect("random"), token().expect("random"));
+        for t in [&a, &b] {
+            assert_eq!(t.len(), 2 * TOKEN_BYTES);
+            assert!(
+                t.bytes()
+                    .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+            );
+        }
         assert_ne!(a, b);
+    }
+
+    #[test]
+    fn the_token_is_the_random_bytes_in_hex_and_nothing_else() {
+        let made = token_from(|bytes| {
+            assert_eq!(bytes.len(), 32);
+            for (i, byte) in (0_u8..).zip(bytes.iter_mut()) {
+                *byte = i;
+            }
+            Ok::<(), ()>(())
+        });
+        assert_eq!(
+            made.as_deref(),
+            Ok("000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f")
+        );
+    }
+
+    /// A failed or partly filled read yields no token at all: the caller gets
+    /// the error, never the bytes that did arrive.
+    #[test]
+    fn a_failed_random_source_yields_no_token() {
+        let made = token_from(|bytes| {
+            bytes[0] = 7;
+            Err("entropy unavailable")
+        });
+        assert_eq!(made, Err("entropy unavailable"));
+    }
+
+    /// ADR-0024 section F: absent from the graph, not merely uncalled. The
+    /// lockfile names every package of every target and build kind, so a
+    /// package missing here cannot be linked by a `--locked` build.
+    #[test]
+    fn the_dependency_graph_has_no_ask_no_keychain_and_no_http_client() {
+        let lock = include_str!("../Cargo.lock");
+        let packages: Vec<&str> = lock
+            .lines()
+            .filter_map(|line| line.strip_prefix("name = \"")?.strip_suffix('"'))
+            .collect();
+        assert!(packages.contains(&"cartograph-desktop"));
+        for package in &packages {
+            let refused = matches!(
+                *package,
+                "cartograph-ask" | "ureq" | "ureq-proto" | "rustls" | "reqwest" | "hyper"
+            ) || package.contains("keyring")
+                || package.contains("secret-service");
+            assert!(!refused, "{package} is in cartograph-serve's lockfile");
+        }
     }
 
     #[test]
@@ -1486,23 +1719,81 @@ mod tests {
             std::env::temp_dir().join(format!("cartograph-serve-assets-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("assets")).expect("dir");
         std::fs::write(dir.join("index.html"), "<p>ok</p>").expect("index");
-        assert_eq!(static_file(&dir, "/").status, 200);
+        let folder = Assets::Folder(dir.clone());
+        assert_eq!(static_file(&folder, "/").status, 200);
         for path in ["/../Cargo.toml", "/assets/../../x", "/a//b", "/..\\x"] {
-            assert_eq!(static_file(&dir, path).status, 404, "{path}");
+            assert_eq!(static_file(&folder, path).status, 404, "{path}");
+        }
+        // The folder's own file, by its absolute path and as a data stream.
+        let absolute = format!("/{}/index.html", dir.display()).replace('\\', "/");
+        for path in [
+            absolute.as_str(),
+            "/index.html::$DATA",
+            "/C:/Windows/win.ini",
+        ] {
+            assert_eq!(static_file(&folder, path).status, 404, "{path}");
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The program holds what `build.rs` found, every file a page of it names
+    /// included. With no interface built it says so.
+    #[test]
+    fn the_built_in_interface_is_whole() {
+        let page = static_file(&Assets::BuiltIn, "/");
+        if INTERFACE.is_empty() {
+            assert_eq!(page.status, 500);
+            assert!(String::from_utf8_lossy(&page.body).contains("npm run build:browser"));
+            return;
+        }
+        assert_eq!(
+            (page.status, page.content_type),
+            (200, "text/html; charset=utf-8")
+        );
+        let mut named = 0;
+        for (name, body) in INTERFACE {
+            let served = static_file(&Assets::BuiltIn, &format!("/{name}"));
+            assert_eq!(served.status, 200, "{name}");
+            assert_eq!(served.body, *body, "{name}");
+            assert_ne!(served.content_type, "application/octet-stream", "{name}");
+            let text = String::from_utf8_lossy(body);
+            // Vite names every file it emits as `/assets/NAME`.
+            for part in text.split("/assets/").skip(1) {
+                let end = part.find(|c: char| !(c.is_ascii_alphanumeric() || "-_.".contains(c)));
+                let file = format!("/assets/{}", &part[..end.unwrap_or(part.len())]);
+                assert_eq!(static_file(&Assets::BuiltIn, &file).status, 200, "{file}");
+                named += 1;
+            }
+        }
+        assert!(named >= 2, "the page names its script and its style");
+        for path in [
+            "/../Cargo.toml",
+            "/assets/../browser.html",
+            "/assets",
+            "/none.js",
+        ] {
+            assert_eq!(static_file(&Assets::BuiltIn, path).status, 404, "{path}");
+        }
+    }
+
+    /// No option, address or message leads back to the machine that built it.
+    #[test]
+    fn the_interface_needs_no_folder_by_default() {
+        let args = Args::parse(std::iter::empty()).expect("parses");
+        assert!(matches!(args.assets, Assets::BuiltIn));
+        let args =
+            Args::parse(["--assets".to_owned(), "x".to_owned()].into_iter()).expect("parses");
+        assert!(matches!(args.assets, Assets::Folder(f) if f == Path::new("x")));
     }
 
     // -----------------------------------------------------------------------
     // R-6: the overview routes, the strict parser, the target limit, the
     // status mapping, the writer and admission.
 
-    use std::fmt::Write as _;
-    use std::sync::atomic::{AtomicUsize, Ordering};
-
     use cartograph_desktop::overview::{
         CutResult, MAX_CUT_ELEMENTS, MAX_CUT_RELATIONSHIPS, MAX_TREE_BYTES, START_SET_CEILING,
     };
+    use std::fmt::Write as _;
 
     /// A repository written to disk and analysed for real.
     struct Repo {
@@ -1615,9 +1906,12 @@ mod tests {
         let shared = Arc::new(Shared {
             repository,
             name: "r6".to_owned(),
-            token: token(),
+            token: token().expect("the operating system has random bytes"),
             port,
-            assets: root.to_path_buf(),
+            link: Mutex::new(Some(
+                token().expect("the operating system has random bytes"),
+            )),
+            assets: Assets::Folder(root.to_path_buf()),
             state: Mutex::new(State {
                 issued: Some(AnalysisId::first()),
                 current: Some(Arc::new(current)),
@@ -1627,16 +1921,9 @@ mod tests {
             admission,
         });
         let serving = Arc::clone(&shared);
-        // The test's own listener, as `main` runs it: one thread per
-        // connection. Admission itself creates none (test 58).
-        std::thread::spawn(move || {
-            for stream in listener.incoming().flatten() {
-                let shared = Arc::clone(&serving);
-                std::thread::spawn(move || {
-                    let _ = handle(stream, &shared);
-                });
-            }
-        });
+        // As `main` runs it: one thread per connection. Admission itself
+        // creates none (test 58).
+        std::thread::spawn(move || serve_connections(&listener, &serving, MAX_CONNECTIONS));
         Server {
             shared,
             port,
@@ -1711,6 +1998,76 @@ mod tests {
                 .map(|_| self.shared.admission.enter().expect("a free slot"))
                 .collect()
         }
+    }
+
+    /// A link gives the token to the first page that uses it, and to no other.
+    #[test]
+    fn a_link_opens_one_session() {
+        let server = standard_server("link");
+        let code = server
+            .shared
+            .link
+            .lock()
+            .expect("link")
+            .clone()
+            .expect("a link");
+        assert_ne!(code, server.shared.token);
+        let port = server.port;
+        let redeem = |method: &str, code: &str, more: &str| {
+            server.send(&format!(
+                "{method} /api/session HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\
+                 X-Cartograph-Link: {code}\r\n{more}\r\n"
+            ))
+        };
+        // None of these uses it up.
+        assert_eq!(redeem("POST", "", "").kind(), "used-link");
+        assert_eq!(redeem("POST", &code[1..], "").kind(), "used-link");
+        assert_eq!(redeem("GET", &code, "").kind(), "no-session");
+        let foreign = redeem("POST", &code, "Origin: http://evil.example\r\n");
+        assert_eq!(foreign.kind(), "cross-origin");
+        assert!(!foreign.body.contains(&server.shared.token));
+        // The code is not the token.
+        let as_token = format!(
+            "GET /api/status HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nX-Cartograph-Session: {code}\r\n\r\n"
+        );
+        assert_eq!(server.send(&as_token).status, 401);
+
+        let own = format!("Origin: http://127.0.0.1:{port}\r\n");
+        let first = redeem("POST", &code, &own);
+        assert_eq!(first.status, 200);
+        assert_eq!(first.json()["token"], server.shared.token.as_str());
+        let again = redeem("POST", &code, &own);
+        assert_eq!((again.status, again.kind().as_str()), (401, "used-link"));
+        // With none given out, no code is right, not even an empty one.
+        assert_eq!(redeem("POST", "", "").status, 401);
+        assert_eq!(server.get("/api/status").status, 200);
+    }
+
+    /// Of many pages with one link, one gets the session.
+    #[test]
+    fn a_link_used_at_once_by_many_opens_one_session() {
+        let server = standard_server("link-race");
+        let code = server
+            .shared
+            .link
+            .lock()
+            .expect("link")
+            .clone()
+            .expect("a link");
+        let raw = format!(
+            "POST /api/session HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nX-Cartograph-Link: {code}\r\n\r\n",
+            server.port
+        );
+        let opened = std::thread::scope(|scope| {
+            let all: Vec<_> = (0..16)
+                .map(|_| scope.spawn(|| server.send(&raw).status))
+                .collect();
+            all.into_iter()
+                .map(|t| t.join().expect("answers"))
+                .filter(|status| *status == 200)
+                .count()
+        });
+        assert_eq!(opened, 1);
     }
 
     /// A strict-query parse for the cut route.
@@ -2813,6 +3170,102 @@ mod tests {
             r#"{"kind":"bad-request","message":"request head too large"}"#
         );
         assert_eq!(server.get(&cut_target(&server, "expanded=")).status, 200);
+    }
+
+    // -- The connection's own limits (security review, 2026-12-23) ----------
+
+    #[test]
+    fn a_connection_past_the_limit_is_closed_and_its_place_comes_back() {
+        let server = serve(
+            standard("connections"),
+            OverviewLimits::DEFAULT,
+            Admission::new(1, 1, Duration::from_millis(50)),
+        );
+        let listener = TcpListener::bind(("127.0.0.1", 0)).expect("binds");
+        let address = listener.local_addr().expect("address");
+        let shared = Arc::clone(&server.shared);
+        std::thread::spawn(move || serve_connections(&listener, &shared, 2));
+        let connect = || {
+            let stream = TcpStream::connect(address).expect("connects");
+            stream
+                .set_read_timeout(Some(Duration::from_secs(5)))
+                .expect("timeout");
+            stream
+        };
+        let idle = [connect(), connect()];
+        // The third is closed without an answer: the end, or a reset.
+        let mut byte = [0_u8; 1];
+        assert!(!matches!(connect().read(&mut byte), Ok(1)));
+        drop(idle);
+        // The places come back once the two handlers see their clients gone.
+        let served = (0..100).any(|_| {
+            std::thread::sleep(Duration::from_millis(20));
+            let mut stream = connect();
+            let _ = stream.write_all(b"GET / HTTP/1.1\r\nHost: other\r\n\r\n");
+            let mut reply = String::new();
+            let _ = stream.read_to_string(&mut reply);
+            reply.starts_with("HTTP/1.1 421 ")
+        });
+        assert!(served, "a freed place is used again");
+    }
+
+    #[test]
+    fn a_request_sent_a_byte_at_a_time_meets_its_deadline() {
+        let listener = TcpListener::bind(("127.0.0.1", 0)).expect("binds");
+        let mut client =
+            TcpStream::connect(listener.local_addr().expect("address")).expect("connects");
+        let (mut served, _) = listener.accept().expect("accepts");
+        let slow = std::thread::spawn(move || {
+            for byte in b"GET / HTTP/1.1\r\n".iter().cycle() {
+                if client.write_all(&[*byte]).is_err() {
+                    break;
+                }
+                std::thread::sleep(Duration::from_millis(20));
+            }
+        });
+        let started = Instant::now();
+        let read = read_request(&mut served, started + Duration::from_millis(300));
+        assert_eq!(read.err(), Some("unreadable request"));
+        assert!(started.elapsed() < Duration::from_secs(5));
+        drop(served);
+        slow.join().expect("the client ends");
+    }
+
+    #[test]
+    fn an_ambiguous_or_oversized_request_is_refused() {
+        let server = serve(
+            standard("ambiguous"),
+            OverviewLimits::DEFAULT,
+            Admission::new(1, 1, Duration::from_millis(50)),
+        );
+        let port = server.port;
+        let token = server.shared.token.clone();
+        let host = format!("Host: 127.0.0.1:{port}\r\n");
+        let session = format!("X-Cartograph-Session: {token}\r\n");
+        let origin = format!("Origin: http://127.0.0.1:{port}\r\n");
+        let status =
+            |line: &str, headers: &str| server.send(&format!("{line}\r\n{headers}\r\n")).status;
+        let get = "GET /api/status HTTP/1.1";
+        assert_eq!(status(get, &format!("{host}{session}{origin}")), 200);
+        for repeated in [&host, &session, &origin] {
+            let headers = format!("{host}{session}{origin}{repeated}");
+            assert_eq!(status(get, &headers), 400, "{repeated:.12}");
+        }
+        for line in [
+            "GET /api/status",
+            "GET /api/status HTTP/2",
+            "GET /api/status HTTP/1.1 x",
+        ] {
+            assert_eq!(status(line, &format!("{host}{session}")), 400, "{line}");
+        }
+        // The head limit counts the blank line that ends the head.
+        let head = |length: usize| {
+            let start = format!("{get}\r\n{host}{session}X-Pad: ");
+            let pad = "a".repeat(length - start.len() - 4);
+            format!("{start}{pad}\r\n\r\n")
+        };
+        assert_eq!(server.send(&head(MAX_HEAD)).status, 200);
+        assert_eq!(server.send(&head(MAX_HEAD + 1)).status, 400);
     }
 
     #[test]

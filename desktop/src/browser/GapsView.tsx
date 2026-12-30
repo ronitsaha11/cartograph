@@ -11,7 +11,16 @@
  * Request files and candidate-route files open a source preview only when the
  * preview API serves them (see `sourceLinks.ts`); otherwise the path and line
  * stay visible as plain text with a "no preview" marker.
+ *
+ * R-9: the caller may pass only one group's decisions (each by its own
+ * `clientFile`, through the overview tree's `fileGroup`), with a banner
+ * saying so and a way back to all of them. Each file then says where it
+ * sits inside that group. Candidates stay inside their decision. Model
+ * names claimed by several classes have no file, so they are listed for
+ * the whole repository only.
  */
+
+import type { ReactNode } from "react";
 
 import type { SceneNode } from "../session";
 import type { AnalysisReport, RequestDecision, RouteCandidate } from "./api";
@@ -32,6 +41,10 @@ interface Props {
   /** Whether the preview API serves this file (see `sourceLinks.ts`). */
   canPreview: (file: string) => boolean;
   onRouteNode: (node: number) => void;
+  /** R-9: set when only one group's gaps are listed: the banner naming it, with the way back. */
+  scope?: ReactNode;
+  /** R-9: where a request's file sits inside that group. */
+  where?: (file: string) => string | null;
 }
 
 type Links = Pick<Props, "onSource" | "canPreview">;
@@ -122,7 +135,8 @@ function Request({ d, onSource, canPreview }: { d: RequestDecision } & Links) {
   );
 }
 
-export default function GapsView({ report, refusals, routeNodes, onSource, canPreview, onRouteNode }: Props) {
+export default function GapsView({ report, refusals, routeNodes, onSource, canPreview, onRouteNode, scope, where }: Props) {
+  const scoped = scope !== undefined;
   const groups = groupDecisions(refusals);
   const previews = countUnavailable(
     refusals.flatMap((d) => [d.clientFile, ...d.candidates.map((c) => c.file)]),
@@ -137,6 +151,7 @@ export default function GapsView({ report, refusals, routeNodes, onSource, canPr
         request whose address is only known when the app runs. They are listed here instead of
         being drawn as guesses. <strong>A gap is not proof that nothing is connected.</strong>
       </p>
+      {scope}
       {refusals.length > 0 && (
         <p className="bx-muted" role="status">
           {refusals.length.toLocaleString()} request{refusals.length === 1 ? "" : "s"} not connected:{" "}
@@ -176,6 +191,12 @@ export default function GapsView({ report, refusals, routeNodes, onSource, canPr
                         <code className="bx-path">{f.file}</code>
                       </SourceLocation>{" "}
                       <span className="bx-count">{f.items.length}</span>
+                      {where !== undefined && (
+                        <span className="bx-arch-where" data-where={where(f.file) ?? ""}>
+                          {" "}
+                          {where(f.file) === null ? "not placed in the tree" : where(f.file) === "" ? "directly in this group" : `in ${where(f.file)}`}
+                        </span>
+                      )}
                       {!canPreview(f.file) && (
                         <>
                           {" "}
@@ -224,7 +245,13 @@ export default function GapsView({ report, refusals, routeNodes, onSource, canPr
           />
         </details>
       )}
-      {report.ormAmbiguous.length > 0 && (
+      {scoped && report.ormAmbiguous.length > 0 && (
+        <p className="bx-muted" data-testid="orm-repository-only">
+          {report.ormAmbiguous.length.toLocaleString()} model name{report.ormAmbiguous.length === 1 ? " is" : "s are"} claimed by more
+          than one class. They have no file, so they are listed only when every gap is shown.
+        </p>
+      )}
+      {!scoped && report.ormAmbiguous.length > 0 && (
         <details className="bx-gap-status">
           <summary>
             Model names not resolved to one declaration{" "}
@@ -245,8 +272,8 @@ export default function GapsView({ report, refusals, routeNodes, onSource, canPr
           </ul>
         </details>
       )}
-      {refusals.length === 0 && routeNodes.length === 0 && report.ormAmbiguous.length === 0 && (
-        <p>Cartograph refused nothing in this analysis.</p>
+      {refusals.length === 0 && routeNodes.length === 0 && (scoped || report.ormAmbiguous.length === 0) && (
+        <p>{scoped ? "Cartograph refused nothing in this group." : "Cartograph refused nothing in this analysis."}</p>
       )}
       <p className="bx-muted bx-gap-footer">
         Code Cartograph could not read at all is listed under <em>Unreadable code</em>, not here:

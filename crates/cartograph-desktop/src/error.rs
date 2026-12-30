@@ -76,21 +76,21 @@ pub enum DesktopErrorKind {
     /// from instead of beside the map.
     InvalidQuestion,
     /// The analysis was run without the Architecture Overview, so it has no
-    /// group tree to cut (**experimental**, ADR-0025 proposed, R-4).
+    /// group tree to cut (**experimental**, ADR-0025, R-4).
     NoOverview,
     /// A group named by an overview request is not in this analysis's tree
-    /// (**experimental**, ADR-0025 proposed, R-4).
+    /// (**experimental**, ADR-0025, R-4).
     UnknownGroup,
     /// An overview cut expands a group whose parent it does not expand
-    /// (**experimental**, ADR-0025 proposed, R-4). The message names the
+    /// (**experimental**, ADR-0025, R-4). The message names the
     /// first such group.
     InvalidCut,
     /// An overview members query cannot be answered as asked: its endpoints
     /// overlap, or its page is out of range (**experimental**, ADR-0025
-    /// proposed, R-4). Never silently corrected.
+    /// R-4). Never silently corrected.
     InvalidMembersQuery,
     /// An overview cut other than the start set would display more elements
-    /// than one view may (**experimental**, ADR-0025 proposed, R-6). Carries
+    /// than one view may (**experimental**, ADR-0025, R-6). Carries
     /// [`DesktopError::cut_limit`]. Expanding less fixes it.
     CutTooLarge,
     /// The repository's top level alone is wider than the overview can show

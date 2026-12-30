@@ -11,10 +11,11 @@ a request after shutdown is refused, and stops the server.
 
 import http.client
 import json
-import re
 import subprocess
 import sys
 import time
+
+from session import session
 
 
 def main() -> int:
@@ -23,18 +24,12 @@ def main() -> int:
         [exe, "--port", str(port), "--assets", assets, repo],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
-    token = None
-    for _ in range(5):
-        line = proc.stdout.readline()
-        print("server:", line.rstrip())
-        m = re.search(r"#token=([0-9a-f]+)", line)
-        if m:
-            token = m.group(1)
-            break
-    if token is None:
-        print("FAIL no token printed")
+    opened = session(proc)
+    if opened is None:
+        print("FAIL no link printed")
         proc.kill()
         return 1
+    token = opened[1]
 
     def get(path):
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)

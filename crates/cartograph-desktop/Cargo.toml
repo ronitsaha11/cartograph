@@ -8,6 +8,25 @@ license.workspace = true
 repository.workspace = true
 authors.workspace = true
 
+[features]
+# ASK is part of the desktop application, so it is on unless a client says
+# otherwise: the Tauri shell and the workspace build exactly what they always
+# did.
+default = ["ask"]
+# The whole ASK surface: the provider boundary (`ask`), the OS keychain
+# (`keychain`, `credential`) and the per-repository AI opt-in (`optin`). It is
+# the only way this crate reaches `cartograph-ask` (and through it `ureq`) or a
+# keychain store. A client that must be incapable of egress by its dependency
+# graph, as ADR-0021 decision C3 puts it, depends on this crate with
+# `default-features = false` (ADR-0024 section F).
+ask = [
+    "dep:cartograph-ask",
+    "dep:keyring-core",
+    "dep:windows-native-keyring-store",
+    "dep:apple-native-keyring-store",
+    "dep:zbus-secret-service-keyring-store",
+]
+
 [dependencies]
 # The analysis sequence, shared with the CLI (ADR-0001). This crate orchestrates
 # it and holds no analysis of its own.
@@ -28,12 +47,12 @@ serde_json.workspace = true
 # is the only client that gains it, so the CLI and the MCP server stay
 # incapable of network egress by the shape of the dependency graph (ADR-0021
 # Amendment 3, decision C3, which records that "the desktop gains a dependency
-# on cartograph-ask").
-cartograph-ask.workspace = true
+# on cartograph-ask"). Optional: only the `ask` feature links it.
+cartograph-ask = { workspace = true, optional = true }
 # M16 Slice 5: credential storage (ADR-0021 Amendment 2). The interface only --
 # the store that talks to a real OS keychain is chosen per target below, so a
 # build links exactly one backend and never three.
-keyring-core.workspace = true
+keyring-core = { workspace = true, optional = true }
 
 [dev-dependencies]
 # Fixed clock, so a composed scene is byte-stable across runs.
@@ -43,13 +62,34 @@ cartograph-testkit.workspace = true
 # nothing chooses a backend at runtime, and no target compiles a backend for an
 # operating system it is not running on.
 [target.'cfg(windows)'.dependencies]
-windows-native-keyring-store.workspace = true
+windows-native-keyring-store = { workspace = true, optional = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-apple-native-keyring-store.workspace = true
+apple-native-keyring-store = { workspace = true, optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus-secret-service-keyring-store.workspace = true
+zbus-secret-service-keyring-store = { workspace = true, optional = true }
+
+# The ASK surface's own tests, which exist only when it does.
+[[test]]
+name = "ask"
+required-features = ["ask"]
+
+[[test]]
+name = "ask_wiring"
+required-features = ["ask"]
+
+[[test]]
+name = "keychain"
+required-features = ["ask"]
+
+[[test]]
+name = "live_groq"
+required-features = ["ask"]
+
+[[test]]
+name = "optin"
+required-features = ["ask"]
 
 [lints]
 workspace = true

@@ -15,15 +15,19 @@ publish = false
 # (`crates/cartograph-cli/src/main.rs`, "forbidden" subcommands). Keeping it
 # out means no accepted crate, gate or ADR changes because it exists.
 #
-# It links `cartograph-desktop`, exactly as the Tauri shell does, so it calls
-# the same analysis, evidence, blast and layout code and adds none of its own
-# (ADR-0001). The network client `ureq` stays reachable only through
-# `cartograph-desktop`'s ASK path, which this server never calls
-# (ADR-0021 decision C3 is unchanged: `cartograph-cli` gains nothing).
+# It links `cartograph-desktop`, as the Tauri shell does, so it calls the same
+# analysis, evidence, blast and layout code and adds none of its own (ADR-0001).
+# Unlike the shell it takes that crate without its `ask` feature, so ASK, the
+# HTTP client `ureq` and every keychain store are absent from this binary's
+# dependency graph, not merely uncalled (ADR-0024 section F). The test
+# `the_dependency_graph_has_no_ask_no_keychain_and_no_http_client` pins it.
 [workspace]
 
 [dependencies]
 cartograph-core = { path = "../../../crates/cartograph-core" }
-cartograph-desktop = { path = "../../../crates/cartograph-desktop" }
+cartograph-desktop = { path = "../../../crates/cartograph-desktop", default-features = false }
+# The session token's only source of randomness: the operating system's CSPRNG,
+# asked directly (ADR-0024). The standard library exposes no such call.
+getrandom = "0.4"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

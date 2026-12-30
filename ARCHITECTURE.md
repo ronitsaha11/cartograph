@@ -34,6 +34,32 @@ layout is computed in Rust, why the domain model lives in `cartograph-core`
 rather than in the CLI, and why adding a feature to one client never means
 adding it three times.
 
+### A fourth client, experimental: the browser explorer
+
+`cartograph-serve` serves the desktop's front end to a browser tab over
+loopback. **It is not accepted architecture.** The project owner has chosen the
+browser direction over a Tauri-only one (2026-12-23), but
+[ADR-0024](docs/adr/ADR-0024-browser-client-on-loopback.md) stays **Proposed**
+until its remaining conditions are met. The three clients above are the accepted
+ones.
+
+Its role is narrow: it analyses one repository, fixed on its command line, and
+answers read-only questions about it. It binds `127.0.0.1`, holds no analysis
+logic, and is a separate package outside the workspace
+(`experiment/browser-explorer/server`). It is neither a CLI subcommand nor a
+cloud component.
+
+What each client can reach is decided by what it links, not by what it promises:
+
+| Client | Links | ASK, HTTP client, OS keychain |
+|---|---|---|
+| CLI, MCP server | `cartograph-pipeline` and below | Absent from the dependency graph (ADR-0021 C3) |
+| Desktop (Tauri) | `cartograph-desktop`, default features | Present, through its `ask` feature |
+| Browser server (experimental) | `cartograph-desktop`, `default-features = false` | Absent from the dependency graph, pinned by a test over its lockfile |
+
+The browser server does open a listening socket, which no accepted client does.
+"No egress" describes outbound connections; ADR-0024 covers the listener.
+
 ## Crates
 
 | Crate | Owns | State |
@@ -92,6 +118,25 @@ of them. An edge that cannot answer *"show me exactly why you think these two
 things are connected"* does not compile.
 
 See [docs/graph/](docs/graph/).
+
+## The aggregate architecture overview
+
+A second, hierarchical view of one analysis, for repositories too large for the
+flat map ([ADR-0025](docs/adr/ADR-0025-aggregate-architecture-overview.md),
+accepted 2026-12-23). All of it is computed in Rust:
+
+| Part | Owner |
+|---|---|
+| Facts, the group tree (repository, projects, folders, files) and test classes | `cartograph-pipeline` |
+| Relationship aggregation and the hierarchical layout | `cartograph-graph` |
+| Retention with the session, and the tree, cut and members operations | `cartograph-desktop` |
+
+Counts are conserved per edge kind, evidence comes from the same `Edge` values
+as everywhere else, and a manifest makes a folder a *project*, never an
+"application" or a "service". The flat scene and its layout are unchanged. The
+first client is the experimental browser explorer; the Tauri desktop does not
+use the overview. The first view's two parameters (K = 12, N = 30) are
+provisional.
 
 ## Two-tier analysis
 

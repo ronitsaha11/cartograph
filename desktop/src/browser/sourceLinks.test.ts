@@ -98,10 +98,11 @@ describe("contracts the predicate depends on", () => {
     expect(rust).toMatch(/pub file: Option<String>/);
   });
 
-  it("the window passes the predicate to both lists and reports failed previews as failures", () => {
+  it("the window passes the predicate to both lists, and to the Architecture inspector, and reports failed previews as failures", () => {
     const app = read("./BrowserApp.tsx");
     expect(app).toMatch(/previewableFiles\(report\)/);
-    expect(app.match(/canPreview=\{canPreview\}/g)).toHaveLength(2);
+    // Gaps, Diagnostics, and (R-8) the Architecture view's evidence.
+    expect(app.match(/canPreview=\{canPreview\}/g)).toHaveLength(3);
     const showSource = app.slice(app.indexOf("const showSource"), app.indexOf("const runTrace"));
     expect(showSource).toContain("previewFailedText(");
     expect(showSource).toContain('error.kind !== "staleSelection"');

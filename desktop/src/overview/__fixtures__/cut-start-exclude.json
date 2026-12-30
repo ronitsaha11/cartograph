@@ -1,0 +1,266 @@
+{
+  "analysis": 1,
+  "expanded": [],
+  "expandAll": false,
+  "tests": "exclude",
+  "elements": [
+    {
+      "type": "group",
+      "id": "/docs"
+    },
+    {
+      "type": "group",
+      "id": "/services"
+    },
+    {
+      "type": "group",
+      "id": "/web"
+    },
+    {
+      "type": "group",
+      "id": "<table>"
+    }
+  ],
+  "contexts": [],
+  "aggregates": [
+    {
+      "id": "http-call|g/web|g/services",
+      "kind": "http-call",
+      "from": {
+        "type": "group",
+        "id": "/web"
+      },
+      "to": {
+        "type": "group",
+        "id": "/services"
+      },
+      "count": 6,
+      "hidden": 1,
+      "testInvolved": 1,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 6,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 1,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 5,
+      "distinctTargets": 3,
+      "distinctPairs": 5,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 5
+        },
+        {
+          "provenance": "route-matcher",
+          "value": 0.64000005,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": false
+    },
+    {
+      "id": "queries|g/services|g%3Ctable%3E",
+      "kind": "queries",
+      "from": {
+        "type": "group",
+        "id": "/services"
+      },
+      "to": {
+        "type": "group",
+        "id": "<table>"
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 1,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": false
+    }
+  ],
+  "hiddenRelationships": [],
+  "summary": {
+    "perKind": [
+      {
+        "kind": "call",
+        "total": 5,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 0,
+        "internal": 5
+      },
+      {
+        "kind": "http-call",
+        "total": 7,
+        "testInvolved": 1,
+        "excluded": 1,
+        "aggregated": 6,
+        "internal": 0
+      },
+      {
+        "kind": "orm-access",
+        "total": 3,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 0,
+        "internal": 3
+      },
+      {
+        "kind": "queries",
+        "total": 1,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 1,
+        "internal": 0
+      }
+    ],
+    "internal": [
+      {
+        "element": {
+          "type": "group",
+          "id": "/services"
+        },
+        "kind": "call",
+        "count": 1,
+        "hidden": 0,
+        "testInvolved": 0,
+        "classes": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 1,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        },
+        "hiddenClasses": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 0,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        }
+      },
+      {
+        "element": {
+          "type": "group",
+          "id": "/services"
+        },
+        "kind": "orm-access",
+        "count": 3,
+        "hidden": 0,
+        "testInvolved": 0,
+        "classes": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 3,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        },
+        "hiddenClasses": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 0,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        }
+      },
+      {
+        "element": {
+          "type": "group",
+          "id": "/web"
+        },
+        "kind": "call",
+        "count": 4,
+        "hidden": 0,
+        "testInvolved": 0,
+        "classes": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 4,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        },
+        "hiddenClasses": {
+          "test>test": 0,
+          "test>non-test": 0,
+          "test>unknown": 0,
+          "non-test>test": 0,
+          "non-test>non-test": 0,
+          "non-test>unknown": 0,
+          "unknown>test": 0,
+          "unknown>non-test": 0,
+          "unknown>unknown": 0
+        }
+      }
+    ]
+  }
+}

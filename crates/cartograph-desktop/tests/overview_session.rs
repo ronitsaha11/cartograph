@@ -1,4 +1,4 @@
-//! R-3 of the Architecture Overview (ADR-0025, proposed): the session keeps
+//! R-3 of the Architecture Overview (ADR-0025): the session keeps
 //! the overview index, and only when asked.
 //!
 //! The index is built in `session::run` while the whole `Analysis` is alive,

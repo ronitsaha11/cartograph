@@ -1,4 +1,4 @@
-//! R-5 of the Architecture Overview (ADR-0025, proposed): the session's
+//! R-5 of the Architecture Overview (ADR-0025): the session's
 //! geometry and initial cut, on real analyses.
 //!
 //! The geometry's invariants are tested exhaustively on synthetic trees in

@@ -1,0 +1,885 @@
+{
+  "trace": {
+    "13": {
+      "analysis": 1,
+      "from": 13,
+      "maxDepth": 10,
+      "stop": "chain-end",
+      "steps": []
+    },
+    "3": {
+      "analysis": 1,
+      "from": 3,
+      "maxDepth": 10,
+      "stop": "chain-end",
+      "steps": []
+    },
+    "12": {
+      "analysis": 1,
+      "from": 12,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 11,
+          "to": 13,
+          "stop": "chain-end",
+          "next": []
+        }
+      ]
+    },
+    "7": {
+      "analysis": 1,
+      "from": 7,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 14,
+          "to": 12,
+          "next": [
+            {
+              "edge": 11,
+              "to": 13,
+              "stop": "chain-end",
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    "1": {
+      "analysis": 1,
+      "from": 1,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 15,
+          "to": 14,
+          "next": [
+            {
+              "edge": 12,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "edge": 13,
+          "to": 12,
+          "next": [
+            {
+              "edge": 11,
+              "to": 13,
+              "stop": "chain-end",
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    "14": {
+      "analysis": 1,
+      "from": 14,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 12,
+          "to": 12,
+          "next": [
+            {
+              "edge": 11,
+              "to": 13,
+              "stop": "chain-end",
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    "10": {
+      "analysis": 1,
+      "from": 10,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 9,
+          "to": 5,
+          "next": [
+            {
+              "edge": 3,
+              "to": 1,
+              "next": [
+                {
+                  "edge": 15,
+                  "to": 14,
+                  "next": [
+                    {
+                      "edge": 12,
+                      "to": 12,
+                      "next": [
+                        {
+                          "edge": 11,
+                          "to": 13,
+                          "stop": "chain-end",
+                          "next": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "edge": 13,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "edge": 4,
+              "to": 1,
+              "next": [
+                {
+                  "edge": 15,
+                  "to": 14,
+                  "next": [
+                    {
+                      "edge": 12,
+                      "to": 12,
+                      "next": [
+                        {
+                          "edge": 11,
+                          "to": 13,
+                          "stop": "chain-end",
+                          "next": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "edge": 13,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "9": {
+      "analysis": 1,
+      "from": 9,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 7,
+          "to": 0,
+          "next": [
+            {
+              "edge": 0,
+              "to": 1,
+              "next": [
+                {
+                  "edge": 15,
+                  "to": 14,
+                  "next": [
+                    {
+                      "edge": 12,
+                      "to": 12,
+                      "next": [
+                        {
+                          "edge": 11,
+                          "to": 13,
+                          "stop": "chain-end",
+                          "next": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "edge": 13,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "edge": 8,
+          "to": 2,
+          "next": [
+            {
+              "edge": 1,
+              "to": 3,
+              "stop": "chain-end",
+              "next": []
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "analysis": 1,
+      "from": 2,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 1,
+          "to": 3,
+          "stop": "chain-end",
+          "next": []
+        }
+      ]
+    },
+    "0": {
+      "analysis": 1,
+      "from": 0,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 0,
+          "to": 1,
+          "next": [
+            {
+              "edge": 15,
+              "to": 14,
+              "next": [
+                {
+                  "edge": 12,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "edge": 13,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "analysis": 1,
+      "from": 5,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 3,
+          "to": 1,
+          "next": [
+            {
+              "edge": 15,
+              "to": 14,
+              "next": [
+                {
+                  "edge": 12,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "edge": 13,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "edge": 4,
+          "to": 1,
+          "next": [
+            {
+              "edge": 15,
+              "to": 14,
+              "next": [
+                {
+                  "edge": 12,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "edge": 13,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "8": {
+      "analysis": 1,
+      "from": 8,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 6,
+          "to": 3,
+          "stop": "chain-end",
+          "next": []
+        }
+      ]
+    },
+    "6": {
+      "analysis": 1,
+      "from": 6,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 5,
+          "to": 7,
+          "next": [
+            {
+              "edge": 14,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "11": {
+      "analysis": 1,
+      "from": 11,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 10,
+          "to": 0,
+          "next": [
+            {
+              "edge": 0,
+              "to": 1,
+              "next": [
+                {
+                  "edge": 15,
+                  "to": 14,
+                  "next": [
+                    {
+                      "edge": 12,
+                      "to": 12,
+                      "next": [
+                        {
+                          "edge": 11,
+                          "to": 13,
+                          "stop": "chain-end",
+                          "next": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "edge": 13,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "analysis": 1,
+      "from": 4,
+      "maxDepth": 10,
+      "steps": [
+        {
+          "edge": 2,
+          "to": 1,
+          "next": [
+            {
+              "edge": 15,
+              "to": 14,
+              "next": [
+                {
+                  "edge": 12,
+                  "to": 12,
+                  "next": [
+                    {
+                      "edge": 11,
+                      "to": 13,
+                      "stop": "chain-end",
+                      "next": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "edge": 13,
+              "to": 12,
+              "next": [
+                {
+                  "edge": 11,
+                  "to": 13,
+                  "stop": "chain-end",
+                  "next": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "blast": {
+    "13": {
+      "analysis": 1,
+      "target": 13,
+      "reached": [
+        {
+          "node": 12,
+          "depth": 1,
+          "confidence": 0.8,
+          "via": 11
+        },
+        {
+          "node": 7,
+          "depth": 2,
+          "confidence": 0.8,
+          "via": 14
+        },
+        {
+          "node": 1,
+          "depth": 2,
+          "confidence": 0.8,
+          "via": 13
+        },
+        {
+          "node": 5,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 4
+        },
+        {
+          "node": 6,
+          "depth": 3,
+          "confidence": 0.64000005,
+          "via": 5
+        },
+        {
+          "node": 11,
+          "depth": 4,
+          "confidence": 0.78400004,
+          "via": 10
+        },
+        {
+          "node": 4,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 2
+        },
+        {
+          "node": 14,
+          "depth": 2,
+          "confidence": 0.8,
+          "via": 12
+        },
+        {
+          "node": 10,
+          "depth": 4,
+          "confidence": 0.78400004,
+          "via": 9
+        },
+        {
+          "node": 9,
+          "depth": 4,
+          "confidence": 0.78400004,
+          "via": 7
+        },
+        {
+          "node": 0,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 0
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "3": {
+      "analysis": 1,
+      "target": 3,
+      "reached": [
+        {
+          "node": 8,
+          "depth": 1,
+          "confidence": 0.78400004,
+          "via": 6
+        },
+        {
+          "node": 9,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 8
+        },
+        {
+          "node": 2,
+          "depth": 1,
+          "confidence": 0.78400004,
+          "via": 1
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "12": {
+      "analysis": 1,
+      "target": 12,
+      "reached": [
+        {
+          "node": 7,
+          "depth": 1,
+          "confidence": 0.8,
+          "via": 14
+        },
+        {
+          "node": 1,
+          "depth": 1,
+          "confidence": 0.8,
+          "via": 13
+        },
+        {
+          "node": 5,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 4
+        },
+        {
+          "node": 6,
+          "depth": 2,
+          "confidence": 0.64000005,
+          "via": 5
+        },
+        {
+          "node": 11,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 10
+        },
+        {
+          "node": 4,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 2
+        },
+        {
+          "node": 14,
+          "depth": 1,
+          "confidence": 0.8,
+          "via": 12
+        },
+        {
+          "node": 10,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 9
+        },
+        {
+          "node": 9,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 7
+        },
+        {
+          "node": 0,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 0
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "7": {
+      "analysis": 1,
+      "target": 7,
+      "reached": [
+        {
+          "node": 6,
+          "depth": 1,
+          "confidence": 0.64000005,
+          "via": 5
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "1": {
+      "analysis": 1,
+      "target": 1,
+      "reached": [
+        {
+          "node": 5,
+          "depth": 1,
+          "confidence": 0.78400004,
+          "via": 4
+        },
+        {
+          "node": 11,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 10
+        },
+        {
+          "node": 4,
+          "depth": 1,
+          "confidence": 0.78400004,
+          "via": 2
+        },
+        {
+          "node": 10,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 9
+        },
+        {
+          "node": 9,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 7
+        },
+        {
+          "node": 0,
+          "depth": 1,
+          "confidence": 0.78400004,
+          "via": 0
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "14": {
+      "analysis": 1,
+      "target": 14,
+      "reached": [
+        {
+          "node": 1,
+          "depth": 1,
+          "confidence": 0.9,
+          "via": 15
+        },
+        {
+          "node": 5,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 4
+        },
+        {
+          "node": 11,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 10
+        },
+        {
+          "node": 4,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 2
+        },
+        {
+          "node": 10,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 9
+        },
+        {
+          "node": 9,
+          "depth": 3,
+          "confidence": 0.78400004,
+          "via": 7
+        },
+        {
+          "node": 0,
+          "depth": 2,
+          "confidence": 0.78400004,
+          "via": 0
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "10": {
+      "analysis": 1,
+      "target": 10,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "9": {
+      "analysis": 1,
+      "target": 9,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "2": {
+      "analysis": 1,
+      "target": 2,
+      "reached": [
+        {
+          "node": 9,
+          "depth": 1,
+          "confidence": 0.9,
+          "via": 8
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "0": {
+      "analysis": 1,
+      "target": 0,
+      "reached": [
+        {
+          "node": 11,
+          "depth": 1,
+          "confidence": 0.9,
+          "via": 10
+        },
+        {
+          "node": 9,
+          "depth": 1,
+          "confidence": 0.9,
+          "via": 7
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "5": {
+      "analysis": 1,
+      "target": 5,
+      "reached": [
+        {
+          "node": 10,
+          "depth": 1,
+          "confidence": 0.9,
+          "via": 9
+        }
+      ],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "8": {
+      "analysis": 1,
+      "target": 8,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "6": {
+      "analysis": 1,
+      "target": 6,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "11": {
+      "analysis": 1,
+      "target": 11,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    },
+    "4": {
+      "analysis": 1,
+      "target": 4,
+      "reached": [],
+      "calibrated": false,
+      "routes": "representative"
+    }
+  }
+}

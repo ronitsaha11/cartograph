@@ -1,6 +1,6 @@
 //! Aggregate relationships over a cut through a grouping of the graph.
 //!
-//! **Experimental (ADR-0025, proposed; slice R-4).** Nothing here is
+//! **Experimental (ADR-0025; slice R-4).** Nothing here is
 //! serialised by any existing payload, and nothing here changes the graph,
 //! the flat layout or the scene.
 //!

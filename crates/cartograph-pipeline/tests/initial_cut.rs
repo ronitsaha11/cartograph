@@ -1,4 +1,4 @@
-//! R-5 of the Architecture Overview (ADR-0025, proposed): the initial cut,
+//! R-5 of the Architecture Overview (ADR-0025): the initial cut,
 //! 13.1 §6 with rules A and C (§14.3).
 //!
 //! Every tree is built from hand-written [`OverviewFacts`], so each rule is

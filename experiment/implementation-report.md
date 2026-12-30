@@ -43,6 +43,11 @@
 
 ## Reproduction
 
+> Steps 2 to 5 were updated on 2026-12-25: the interface is now built into the
+> server, and the server prints a link that opens one session instead of a
+> token. The binaries listed below are the older ones. To build a package with
+> its checks, run `python experiment/browser-explorer/package.py OUT`.
+
 The commands use the external experiment folder `R=D:/WorkSpace/Projects/cartograph-reviews/2026-11-25-m18-browser-explorer`.
 
 ```powershell
@@ -52,19 +57,19 @@ npm run build:browser
 ```
 
 ```powershell
-# 2. Build the server (experiment/browser-explorer/server)
+# 2. Build the server (experiment/browser-explorer/server); it takes in the front end built in step 1
 cargo build --release --offline
 ```
 
 ```powershell
 # 3. Serve the pinned Flagsmith clone and open the default browser (run inside the clone)
-<path-to>/cartograph-serve.exe --open --port 47820 --assets <repo>/desktop/dist-browser .
+<path-to>/cartograph-serve.exe --open --port 47820 .
 ```
 
 ```powershell
-# 4. Compare the browser API with the CLI (token from the printed URL)
+# 4. Compare the browser API with the CLI (the script starts and stops its own server)
 cartograph . --json > summary.json
-python -B experiment/browser-explorer/verify/verify_api.py http://127.0.0.1:47820 <token> summary.json
+python -B experiment/browser-explorer/verify/verify_api.py serve <cartograph-serve.exe> . --cli summary.json
 ```
 
 ```powershell

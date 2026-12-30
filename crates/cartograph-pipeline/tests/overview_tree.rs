@@ -1,4 +1,4 @@
-//! R-3 of the Architecture Overview (ADR-0025, proposed): the group tree, its
+//! R-3 of the Architecture Overview (ADR-0025): the group tree, its
 //! memberships, its counts, and the partition they form.
 //!
 //! Most tests build [`OverviewFacts`] by hand, so each rule is checked on the

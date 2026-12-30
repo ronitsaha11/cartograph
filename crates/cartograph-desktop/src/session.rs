@@ -151,7 +151,7 @@ pub struct AnalysisOptions {
     /// explorer; proposed ADR-0024).
     pub report: bool,
     /// Build the Architecture Overview's index and keep it in the session
-    /// (**experimental**, ADR-0025 proposed, R-3). Read it with
+    /// (**experimental**, ADR-0025, R-3). Read it with
     /// [`AnalysisSession::overview`].
     pub overview: bool,
 }

@@ -1,0 +1,280 @@
+{
+  "analysis": 1,
+  "totals": {
+    "files": 11,
+    "files_clean": 9,
+    "files_with_diagnostics": 2,
+    "files_failed": 1,
+    "symbols": 19,
+    "routes": 3,
+    "routes_composed": 0,
+    "unresolved_mounts": 0,
+    "http_observations": 7,
+    "exact": 0,
+    "strong": 7,
+    "ambiguous": 0,
+    "no_match": 0,
+    "unsupported": 0,
+    "dynamic_resolved": 0,
+    "dynamic_partial": 1,
+    "orm_models": 1,
+    "orm_tables": 1,
+    "orm_ambiguous": 0,
+    "nodes": 15,
+    "edges": 16,
+    "http_call_edges": 7,
+    "test_path_http_edges": 1,
+    "client_call_edges": 4,
+    "orm_edges": 4,
+    "cross_language_edges": 7,
+    "diagnostics": 2
+  },
+  "languages": {
+    "typescript": 8,
+    "tsx": 0,
+    "python": 3
+  },
+  "decisions": [
+    {
+      "clientFile": "web/admin/src/panel.ts",
+      "clientLine": 2,
+      "clientRoute": "UNKNOWN /api/orders/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/orders/",
+          "file": "services/orders/orders/views.py",
+          "line": 7,
+          "handler": "list_orders",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/admin/src/panel.ts",
+      "clientLine": 5,
+      "clientRoute": "UNKNOWN /api/invoices/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/invoices/",
+          "file": "services/billing/billing/views.py",
+          "line": 6,
+          "handler": "list_invoices",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/shop/src/cart.test.ts",
+      "clientLine": 2,
+      "clientRoute": "UNKNOWN /api/orders/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/orders/",
+          "file": "services/orders/orders/views.py",
+          "line": 7,
+          "handler": "list_orders",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/shop/src/cart.ts",
+      "clientLine": 2,
+      "clientRoute": "UNKNOWN /api/orders/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/orders/",
+          "file": "services/orders/orders/views.py",
+          "line": 7,
+          "handler": "list_orders",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/shop/src/cart.ts",
+      "clientLine": 3,
+      "clientRoute": "UNKNOWN /api/orders/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/orders/",
+          "file": "services/orders/orders/views.py",
+          "line": 7,
+          "handler": "list_orders",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/shop/src/cart.ts",
+      "clientLine": 6,
+      "clientRoute": "UNKNOWN /api/orders/{*}/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/orders/{order_id}/",
+          "file": "services/orders/orders/views.py",
+          "line": 13,
+          "handler": "get_order",
+          "confidence": 0.64000005,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "VariableAligned",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticSegmentsAgree(0)",
+            "StaticSegmentsAgree(1)",
+            "ClientValueUnknown(2)"
+          ]
+        }
+      ]
+    },
+    {
+      "clientFile": "web/shop/src/cart.ts",
+      "clientLine": 9,
+      "clientRoute": "UNKNOWN /api/invoices/",
+      "status": "strong",
+      "candidates": [
+        {
+          "route": "GET /api/invoices/",
+          "file": "services/billing/billing/views.py",
+          "line": 6,
+          "handler": "list_invoices",
+          "confidence": 0.78400004,
+          "methodCompatibility": "ClientUnknown",
+          "pathCompatibility": "ExactStatic",
+          "reasons": [
+            "MethodUndeclared(ClientUnknown)",
+            "StaticPathExact"
+          ]
+        }
+      ]
+    }
+  ],
+  "ormAmbiguous": [],
+  "diagnostics": [
+    {
+      "file": "web/admin/src/broken.ts",
+      "severity": "error",
+      "kind": "SyntaxError",
+      "message": "unparseable region",
+      "line": 1
+    },
+    {
+      "file": "web/admin/src/legacy.ts",
+      "severity": "error",
+      "kind": "NotUtf8",
+      "message": "file is not valid UTF-8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": 0,
+      "file": "web/admin/src/panel.ts",
+      "line": 2
+    },
+    {
+      "id": 1,
+      "file": "services/orders/orders/views.py",
+      "line": 7
+    },
+    {
+      "id": 2,
+      "file": "web/admin/src/panel.ts",
+      "line": 5
+    },
+    {
+      "id": 3,
+      "file": "services/billing/billing/views.py",
+      "line": 6
+    },
+    {
+      "id": 4,
+      "file": "web/shop/src/cart.test.ts",
+      "line": 2
+    },
+    {
+      "id": 5,
+      "file": "web/shop/src/cart.ts",
+      "line": 2
+    },
+    {
+      "id": 6,
+      "file": "web/shop/src/cart.ts",
+      "line": 6
+    },
+    {
+      "id": 7,
+      "file": "services/orders/orders/views.py",
+      "line": 13
+    },
+    {
+      "id": 8,
+      "file": "web/shop/src/cart.ts",
+      "line": 9
+    },
+    {
+      "id": 9,
+      "file": "web/admin/src/panel.ts",
+      "line": 7
+    },
+    {
+      "id": 10,
+      "file": "web/admin/src/views.ts",
+      "line": 3
+    },
+    {
+      "id": 11,
+      "file": "web/shop/src/links.ts",
+      "line": 3
+    },
+    {
+      "id": 12,
+      "file": "services/orders/orders/models.py",
+      "line": 4
+    },
+    {
+      "id": 13
+    },
+    {
+      "id": 14,
+      "file": "services/orders/orders/models.py",
+      "line": 10
+    }
+  ],
+  "elapsedMs": 28
+}

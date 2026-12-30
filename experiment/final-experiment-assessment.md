@@ -21,7 +21,7 @@
 | 9 | Unresolved relationships are understandable | Yes | 695 refusals grouped by status and reason in plain language, with candidates and locations |
 | 10 | Displayed data matches the Rust output | Yes | all 21 counts, all 1,004 nodes, all 1,092 edges, 61 evidence records, 0 failures |
 | 11 | Desktop and CLI remain intact | Yes, by tests and builds | 1,379 workspace tests, 111 desktop tests, both front-end builds, Tauri `cargo check`; `App.tsx`, CLI and MCP unchanged. The Tauri window was not clicked through by hand. |
-| 12 | Local-first privacy | Yes, with recorded caveats | `security-validation.md`; loopback, token, Host/Origin, cited-source only, no paths, no egress code. The binary still links `ureq` (ADR-0024 F). |
+| 12 | Local-first privacy | Yes, with recorded caveats | `security-validation.md`; loopback, token, Host/Origin, cited-source only, no paths, no egress code. The binary then linked `ureq`; since 2026-12-23 it does not (ADR-0024 F). |
 | 13 | Usable on a realistically sized codebase | Partly | Usable with "hide test code", layer filters and focus. The unfiltered 1,004-node map is a hairball, and labels overlap when zoomed. No browser frame-rate measurement (pane hidden). |
 | 14 | Passes regression and integration tests | Yes | fmt, clippy, workspace tests, validator 98/100 PASS (baseline), gates 9/9, server tests, vitest, builds, `verify_api.py` 0 failures |
 

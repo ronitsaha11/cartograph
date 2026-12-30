@@ -1,4 +1,4 @@
-//! R-6 of the Architecture Overview (ADR-0025, proposed): the limits the
+//! R-6 of the Architecture Overview (ADR-0025): the limits the
 //! session enforces for the overview API, through sessions that real
 //! analyses produce.
 //!

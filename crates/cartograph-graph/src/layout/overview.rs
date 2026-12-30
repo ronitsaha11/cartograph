@@ -1,6 +1,6 @@
 //! Hierarchical geometry for the Architecture Overview.
 //!
-//! **Experimental (ADR-0025, proposed; slice R-5).** Nothing here changes
+//! **Experimental (ADR-0025; slice R-5).** Nothing here changes
 //! [`super::layout`], [`super::layout_stable`], the scene or any payload. The
 //! flat map keeps its own coordinates; the overview has these. Both address
 //! the same [`NodeId`]s (13.1 §5.3).

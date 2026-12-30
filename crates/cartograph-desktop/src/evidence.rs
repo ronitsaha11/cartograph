@@ -145,7 +145,7 @@ pub struct AnalysisSession {
     id: AnalysisId,
     graph: ArchitectureGraph,
     /// The overview's group tree and memberships (**experimental**,
-    /// ADR-0025 proposed, R-3). Built while the full analysis was alive and
+    /// ADR-0025, R-3). Built while the full analysis was alive and
     /// kept instead of it; `None` unless the analysis opted in.
     overview: Option<OverviewIndex>,
     /// The overview's geometry (**experimental**, R-5): computed from the
@@ -178,7 +178,7 @@ impl AnalysisSession {
     }
 
     /// Retains the overview index beside the graph (**experimental**,
-    /// ADR-0025 proposed, R-3). It must come from the same analysis as the
+    /// ADR-0025, R-3). It must come from the same analysis as the
     /// graph: its node memberships are keyed by this graph's `NodeId`s.
     #[must_use]
     pub fn with_overview(mut self, overview: OverviewIndex) -> Self {

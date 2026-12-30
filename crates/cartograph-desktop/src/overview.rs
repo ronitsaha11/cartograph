@@ -1,6 +1,6 @@
 //! The Architecture Overview's cut and members operations.
 //!
-//! **Experimental (ADR-0025, proposed; slice R-4).** No route, command or
+//! **Experimental (ADR-0025; slice R-4).** No route, command or
 //! client calls these yet: the browser server gains them in R-6, Tauri in
 //! R-11. Nothing here changes the scene, the flat layout, the analysis
 //! payload or the report.
@@ -605,7 +605,7 @@ impl AnalysisSession {
         Ok(aggregate::element_count(&grouping, &cut))
     }
 
-    /// One cut through the overview (**experimental**, ADR-0025 proposed,
+    /// One cut through the overview (**experimental**, ADR-0025,
     /// R-4): its elements, context summaries, aggregates, hidden
     /// relationships and conservation figures, under the test filter.
     ///
@@ -640,7 +640,7 @@ impl AnalysisSession {
     }
 
     /// One page of the edges behind a key (**experimental**, ADR-0025
-    /// proposed, R-4), as evidence rows built by the single-edge lookup's
+    /// R-4), as evidence rows built by the single-edge lookup's
     /// own function.
     ///
     /// The key does not depend on a cut. Under [`TestFilter::Exclude`] the
@@ -939,7 +939,7 @@ fn cut_result(
 }
 
 impl AnalysisSession {
-    /// The overview's geometry (**experimental**, ADR-0025 proposed, R-5):
+    /// The overview's geometry (**experimental**, ADR-0025, R-5):
     /// one region per group, by group index, and one point per node.
     ///
     /// Computed on first use from the graph and the retained tree, then kept
@@ -990,7 +990,7 @@ fn invalid_members(message: String) -> DesktopError {
 
 // ---------------------------------------------------------------------------
 // R-6: bounded cuts, the start-set record and the bounded tree
-// (**experimental**, ADR-0025 proposed).
+// (**experimental**, ADR-0025).
 
 /// The start set's relationship decision, recorded once per analysis.
 ///
@@ -1148,7 +1148,7 @@ impl AnalysisSession {
     }
 
     /// The cheap half of [`AnalysisSession::overview_cut_within`]
-    /// (**experimental**, ADR-0025 proposed, R-6): validation and the element
+    /// (**experimental**, ADR-0025, R-6): validation and the element
     /// limits, from the tree alone, with nothing aggregated.
     ///
     /// The **start set** is the cut whose only expanded group is the
@@ -1217,7 +1217,7 @@ impl AnalysisSession {
     }
 
     /// One cut through the overview under the R-6 limits (**experimental**,
-    /// ADR-0025 proposed): [`AnalysisSession::prepare_cut`], then
+    /// ADR-0025): [`AnalysisSession::prepare_cut`], then
     /// [`PreparedCut::run`]. An accepted cut is exactly what
     /// [`AnalysisSession::overview_cut`] returns.
     ///
@@ -1687,7 +1687,7 @@ fn tree_wire<'a>(
 
 impl AnalysisSession {
     /// The cheap half of [`AnalysisSession::overview_tree_json`]
-    /// (**experimental**, ADR-0025 proposed, R-6): the checks that need no
+    /// (**experimental**, ADR-0025, R-6): the checks that need no
     /// layout and no serialisation.
     ///
     /// # Errors
@@ -1722,7 +1722,7 @@ impl AnalysisSession {
         })
     }
 
-    /// The overview tree, serialised (**experimental**, ADR-0025 proposed,
+    /// The overview tree, serialised (**experimental**, ADR-0025,
     /// R-6): [`AnalysisSession::prepare_tree`], then [`PreparedTree::run`].
     ///
     /// # Errors

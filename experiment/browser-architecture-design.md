@@ -26,7 +26,7 @@ This is the brief's chain: Rust core → shared pipeline → local browser API �
 Three reasons:
 - The CLI's own tests forbid a `serve` subcommand.
 - The CLI must stay incapable of network egress by its dependency graph (ADR-0021 C3).
-- The only crate holding the session, evidence and blast code (`cartograph-desktop`) depends on `cartograph-ask`, and through it on `ureq`.
+- The only crate holding the session, evidence and blast code (`cartograph-desktop`) depends on `cartograph-ask`, and through it on `ureq`. (Since 2026-12-23 that is an optional feature, which the server leaves out.)
 
 So the command is `cartograph-serve [--open] [--port N] [REPOSITORY]`, in an excluded package (`experiment/browser-explorer/server`), like `desktop/src-tauri`. `cartograph serve --open` is the brief's *desired* experience. It is recorded as an open decision in the ADR, not implemented against the CLI's rules.
 
@@ -43,13 +43,13 @@ So the command is `cartograph-serve [--open] [--port N] [REPOSITORY]`, in an exc
   - Ids are issued under the lock, before the analysis runs.
 - **Analysis off the request path.** `POST /api/analyze` returns `202 {started}`; the worker thread publishes the result, and the client polls `/api/status`. Every lookup clones the `Arc` and releases the lock, so a long reanalysis never blocks evidence lookups on the current one.
 - **Static files.**
-  - Served from `desktop/dist-browser` (`npm run build:browser`).
+  - Built into the program from `desktop/dist-browser` (`npm run build:browser`), or served from `--assets`.
   - `/` serves `browser.html`.
   - A path with `..`, an empty segment or a backslash is refused, and the resolved path must stay inside the canonical assets root.
 
 ## Security model
 
-- Loopback bind, a fixed repository, a per-launch token in the URL fragment, the token sent back in a custom header, and Host/Origin checks.
+- Loopback bind, a fixed repository, a link that works once, swapped for a per-launch token that the page sends back in a custom header, and Host/Origin checks.
 - A CSP with `script-src 'self'`, a cited-file-only source window, and no absolute path in any payload.
 
 The details and test results are in `security-validation.md`.

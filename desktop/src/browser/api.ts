@@ -7,9 +7,11 @@
  * `cartograph-desktop` produced, parsed and nothing more: no field is
  * computed, merged or defaulted here.
  *
- * The session token arrives in the URL fragment (`#token=…`), which the
- * browser never sends to a server. It is moved to `sessionStorage` and the
- * fragment is cleared, so it does not linger in the address bar or history.
+ * The page is opened with a link that works once (`#link=…`). Its code is in the
+ * fragment, which the browser never sends to a server by itself. The page swaps
+ * the code for the session token, keeps that in `sessionStorage` and clears the
+ * fragment. The browser's own history can still record the link, which opens
+ * nothing by then; the token is never in an address.
  */
 
 import type {
@@ -171,21 +173,55 @@ export class ApiError extends Error {
 
 const TOKEN_KEY = "cartograph-session-token";
 
-/** Reads the token from the fragment once, then from session storage. */
-export function sessionToken(location: Location = window.location): string | null {
-  const match = /(?:^#|&)token=([0-9a-f]{16,128})/.exec(location.hash);
-  if (match?.[1] !== undefined) {
-    try {
-      sessionStorage.setItem(TOKEN_KEY, match[1]);
-    } catch {
-      // Storage may be unavailable; the in-memory token still works.
-    }
-    try {
-      history.replaceState(null, "", location.pathname + location.search);
-    } catch {
-      // Leaving the fragment is harmless; it is never sent to a server.
-    }
-    return match[1];
+/** The token, when storage may be unavailable. */
+let held: string | null = null;
+
+/** The code of the link the page was opened with, if it is still in the address. */
+export function linkCode(location: Location = window.location): string | null {
+  return /(?:^#|&)link=([0-9a-f]{16,128})/.exec(location.hash)?.[1] ?? null;
+}
+
+/**
+ * Swaps the link's code for the session token, before the page is drawn. A link
+ * that opens nothing leaves the session this tab may already have.
+ */
+export async function openSession(location: Location = window.location): Promise<void> {
+  const code = linkCode(location);
+  if (code === null) {
+    return;
+  }
+  try {
+    history.replaceState(null, "", location.pathname + location.search);
+  } catch {
+    // The code is no use once swapped, and never sent to a server from here.
+  }
+  let token: unknown;
+  try {
+    const response = await fetch("/api/session", {
+      method: "POST",
+      headers: { "X-Cartograph-Link": code },
+      credentials: "omit",
+      cache: "no-store",
+    });
+    token = response.ok ? ((await response.json()) as { token?: unknown }).token : undefined;
+  } catch {
+    return;
+  }
+  if (typeof token !== "string") {
+    return;
+  }
+  held = token;
+  try {
+    sessionStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    // `held` still works, until the page is loaded again.
+  }
+}
+
+/** The session token this tab holds. */
+export function sessionToken(): string | null {
+  if (held !== null) {
+    return held;
   }
   try {
     return sessionStorage.getItem(TOKEN_KEY);

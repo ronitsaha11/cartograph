@@ -68,20 +68,33 @@ import type { ImpactNodeInfo } from "./impact";
 import SourcePreview from "./SourcePreview";
 import { previewFailedText, previewPredicate, previewableFiles } from "./sourceLinks";
 import Report from "./Report";
+import { DEFAULT_VIEW, navItems as buildNavItems, showsFlatCanvas, type View } from "./views";
+import { OverviewClient } from "../overview/client";
+import { useArchitectureController } from "./architecture/ownership";
+import ArchitectureView from "./architecture/ArchitectureView";
+import ArchitectureInspector from "./architecture/ArchitectureInspector";
+import { ScopeBanner } from "./architecture/ArchitectureQuery";
+import type { ArchitectureController } from "./architecture/controller";
+import {
+  type ArchitectureResults,
+  ArchitectureSearchList,
+  firstResult,
+  targetOf,
+  useArchitectureResults,
+  useControllerState,
+} from "./architecture/ArchitectureSearch";
+import {
+  decisionsIn,
+  diagnosticsIn,
+  type GroupResult,
+  type GroupScope,
+  type NodeIndex,
+  nodesIn,
+  scopeAfter,
+  type SymbolResult,
+  whereIn,
+} from "./architecture/navigation";
 import { PLAIN_LAYER, filterSummary, plainEdge, plainKind, relationSentence } from "./plain";
-
-type View =
-  | "overview"
-  | "map"
-  | "frontend"
-  | "api"
-  | "backend"
-  | "database"
-  | "dependencies"
-  | "trace"
-  | "blast"
-  | "unresolved"
-  | "diagnostics";
 
 type Selection =
   | { kind: "none" }
@@ -116,6 +129,22 @@ function errorText(error: unknown): { message: string; hint?: string } {
   return { message: "Something went wrong talking to the Cartograph server." };
 }
 
+/** The current analysis's Architecture values, for closures (R-10.1). */
+interface ArchitectureLive {
+  controller: ArchitectureController | null;
+  results: ArchitectureResults | null;
+}
+
+/** A group filter's group, while it belongs to the analysis on screen and its tree is loaded. */
+function liveScope(scope: GroupScope | null, analysis: number | null, nodes: NodeIndex | null): number | null {
+  return scope !== null && scope.analysis === analysis && nodes !== null ? scope.index : null;
+}
+
+/** Where a file sits within one group. Made here, so it closes over its arguments only. */
+function scopedWhere(nodes: NodeIndex, index: number): (file: string) => ReturnType<typeof whereIn> {
+  return (file) => whereIn(nodes, index, file);
+}
+
 export default function BrowserApp() {
   const token = useMemo(() => sessionToken(), []);
   const api = useMemo(() => (token === null ? null : new Api(token)), [token]);
@@ -126,7 +155,7 @@ export default function BrowserApp() {
   const [report, setReport] = useState<AnalysisReport | null>(null);
   const [loadError, setLoadError] = useState<{ message: string; hint?: string } | null>(null);
 
-  const [view, setView] = useState<View>("overview");
+  const [view, setView] = useState<View>(DEFAULT_VIEW);
   const [selection, setSelection] = useState<Selection>({ kind: "none" });
   const [evidence, setEvidence] = useState<EvidenceRecord | null>(null);
   const [detail, setDetail] = useState<NodeDetail | null>(null);
@@ -145,6 +174,9 @@ export default function BrowserApp() {
   // and the legend says how many are hidden.
   const [hideTests, setHideTests] = useState(true);
   const [focus, setFocus] = useState<{ nodes: Set<string>; edges: Set<string> } | null>(null);
+  // R-9: Gaps and Unreadable code limited to one group, for one analysis.
+  const [gapsScope, setGapsScope] = useState<GroupScope | null>(null);
+  const [diagnosticsScope, setDiagnosticsScope] = useState<GroupScope | null>(null);
 
   const sigma = useRef<Sigma | null>(null);
   const sourceSeq = useRef(0);
@@ -186,6 +218,8 @@ export default function BrowserApp() {
       setTrace(null);
       setBlast(null);
       setFocus(null);
+      setGapsScope(null);
+      setDiagnosticsScope(null);
       setLoadError(null);
       return true;
     } catch (error) {
@@ -530,7 +564,7 @@ export default function BrowserApp() {
     }
   };
 
-  const showCanvas = view !== "overview" && view !== "unresolved" && view !== "diagnostics";
+  const showCanvas = showsFlatCanvas(view);
 
   /**
    * What "fit to view" frames in the view on screen: the trace, the impact,
@@ -640,15 +674,86 @@ export default function BrowserApp() {
     }
   };
 
+  // ── Architecture (R-8) ────────────────────────────────────────────────
+  // One controller per analysis, kept while other views are open, so the
+  // Architecture view returns with its cut, filter, selection and camera.
+  // R-10.1: it is made and ended outside this component (`ownership.ts`), so
+  // no render of the Explorer is captured by it, and it is null during the
+  // render that installs a new analysis, so nothing rendered then keeps the
+  // previous analysis's controller.
+  const overviewClient = useMemo(() => (token === null ? null : new OverviewClient(token)), [token]);
+  const architectureStale = useCallback(
+    (from: number, error: unknown) => {
+      // A refusal from an analysis no longer on screen changes nothing.
+      if (from === liveAnalysis.current) lookupFailed(error);
+    },
+    [lookupFailed],
+  );
+  const architecture = useArchitectureController(analysisId, api, overviewClient, architectureStale);
+  const architectureState = useControllerState(architecture);
+  // R-10.1: a closure made here can outlive its render (an effect's cleanup,
+  // a memoised callback, a timer) and keeps that whole render alive. So no
+  // closure here refers to the controller, its state, tree or index
+  // directly: they read the newest through this ref, which holds only the
+  // current analysis's. (B6: a cleanup closure from the render that switched
+  // views kept the previous analysis's NodeIndex, and with it its tree.)
+  const arch = useRef<ArchitectureLive>({ controller: null, results: null });
+  useEffect(() => {
+    if (view === "architecture") {
+      arch.current.controller?.enter();
+    }
+  }, [view, architecture]);
+  const architectureSymbol = useCallback((id: number) => nodeById.get(id)?.label, [nodeById]);
+
+  // R-9: a group filter belongs to its list view and its analysis; leaving
+  // the view (or a new analysis) ends it.
+  useEffect(() => {
+    setGapsScope((scope) => scopeAfter(scope, view, "unresolved", analysisId));
+    setDiagnosticsScope((scope) => scopeAfter(scope, view, "diagnostics", analysisId));
+  }, [view, analysisId]);
+  /** The membership index, only when it is this analysis's tree. */
+  const architectureNodes =
+    architectureState !== null && architectureState.analysis === analysisId && architectureState.tree?.analysis === analysisId
+      ? architectureState.nodes
+      : null;
+  const openGaps = (index: number) => {
+    if (analysisId === null) return;
+    overlaySeq.current += 1;
+    setGapsScope({ analysis: analysisId, index });
+    setView("unresolved");
+  };
+  const openDiagnostics = (index: number) => {
+    if (analysisId === null) return;
+    overlaySeq.current += 1;
+    setDiagnosticsScope({ analysis: analysisId, index });
+    setView("diagnostics");
+  };
+  /** Shows the Explorer's own TRACE or BLAST view of an answer the Architecture view holds. */
+  const openFullQuery = (kind: "trace" | "blast", result: TraceResult | BlastResult) => {
+    if (result.analysis !== liveAnalysis.current) return;
+    overlaySeq.current += 1;
+    if (kind === "trace") {
+      setTrace(result as TraceResult);
+      setBlast(null);
+    } else {
+      setBlast(result as BlastResult);
+      setTrace(null);
+    }
+    setView(kind);
+  };
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         clearSelection();
+        if (view === "architecture") {
+          arch.current.controller?.select({ type: "none" });
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [clearSelection]);
+  }, [clearSelection, view, architecture]);
 
   // Every match is counted; the dropdown lists the best twelve and says how
   // many more there are, so a reader knows to narrow the search.
@@ -657,11 +762,23 @@ export default function BrowserApp() {
     [scene, query],
   );
   const matches = allMatches.slice(0, SEARCH_LIST);
+  // R-9: in Architecture, the same box finds groups by path and parts by
+  // name with where each sits; choosing one locates it.
+  const archResults = useArchitectureResults(view === "architecture", analysisId, scene?.nodes ?? null, architectureState, query);
+  arch.current = { controller: architecture, results: archResults };
+  const pickArchitecture = (result: GroupResult | SymbolResult) => {
+    const { controller, results } = arch.current;
+    // A result from another analysis's tree is never acted on.
+    if (results === null || results.analysis !== liveAnalysis.current || controller === null) return;
+    setQuery("");
+    controller.locate(targetOf(result));
+    inspector.current?.focus();
+  };
 
   /** Opens a search match: selects it, shows it on the map, focuses the inspector. */
   const pickMatch = (id: number) => {
     setQuery("");
-    if (view === "overview" || view === "unresolved" || view === "diagnostics") {
+    if (!showsFlatCanvas(view)) {
       setView("map");
     }
     void selectNode(id);
@@ -676,8 +793,9 @@ export default function BrowserApp() {
       <main className="bx-empty">
         <h1>Cartograph Architecture Explorer</h1>
         <p>
-          This page needs the session link printed by <code>cartograph-serve</code>. Open the
-          URL it printed, including the part after <code>#</code>.
+          This page needs a link from <code>cartograph-serve</code>, and each link works once.
+          Press Enter in its terminal for a new one, then open that, including the part after{" "}
+          <code>#</code>.
         </p>
       </main>
     );
@@ -687,34 +805,44 @@ export default function BrowserApp() {
   const decisions = report?.decisions ?? [];
   const refusals = decisions.filter((d) => d.status !== "strong" && d.status !== "exact");
   const routeNodes = scene?.nodes.filter((n) => n.kind === "route") ?? [];
+  // R-9: one group's gaps and diagnostics, each by its own file.
+  const gapsIndex = liveScope(gapsScope, analysisId, architectureNodes);
+  const diagnosticsIndex = liveScope(diagnosticsScope, analysisId, architectureNodes);
+  const scopeModel = architectureState?.model ?? null;
+  const gapsScoped =
+    gapsIndex === null || architectureNodes === null || scopeModel === null
+      ? null
+      : {
+          index: gapsIndex,
+          refusals: decisionsIn(architectureNodes, gapsIndex, refusals),
+          routeNodes: nodesIn(architectureNodes, gapsIndex, routeNodes),
+          where: scopedWhere(architectureNodes, gapsIndex),
+        };
+  const diagnosticsScoped =
+    diagnosticsIndex === null || architectureNodes === null || scopeModel === null || report === null
+      ? null
+      : {
+          index: diagnosticsIndex,
+          diagnostics: diagnosticsIn(architectureNodes, diagnosticsIndex, report.diagnostics),
+          where: scopedWhere(architectureNodes, diagnosticsIndex),
+        };
+  const locateGroup = (index: number) => {
+    setView("architecture");
+    arch.current.controller?.locate({ type: "group", index });
+  };
   const frontend = frontendRequests(decisions);
 
   const layerCount = (layer: Layer) => layerCounts.find(([l]) => l === layer)?.[1] ?? 0;
-  const navItems: { id: View; label: string; group: string; count?: number; empty?: boolean }[] = [
-    { id: "overview", label: "Report", group: "Start here" },
-    { id: "map", label: "Whole system", group: "Explore", count: scene?.nodes.length },
-    { id: "frontend", label: "Screens and UI", group: "Explore", count: layerCount("frontend") },
-    { id: "api", label: "API endpoints", group: "Explore", count: layerCount("api") },
-    { id: "backend", label: "Server code", group: "Explore", count: layerCount("backend") + layerCount("model") },
-    { id: "database", label: "Database", group: "Explore", count: layerCount("database") },
-    {
-      id: "dependencies",
-      label: "Direct calls",
-      group: "Explore",
-      count: scene?.edges.filter((e) => e.kind === "import" || e.kind === "call").length ?? 0,
-    },
-    { id: "trace", label: "Follow a request", group: "Ask" },
-    { id: "blast", label: "Impact of a change", group: "Ask" },
-    { id: "unresolved", label: "Gaps in the map", group: "Check", count: refusals.length + routeNodes.length },
-    { id: "diagnostics", label: "Unreadable code", group: "Check", count: report?.diagnostics.length ?? 0 },
-  ];
-  for (const item of navItems) {
-    item.empty =
-      item.count === 0 &&
-      item.id !== "overview" &&
-      item.id !== "trace" &&
-      item.id !== "blast";
-  }
+  const navItems = buildNavItems({
+    nodes: scene?.nodes.length,
+    frontend: layerCount("frontend"),
+    api: layerCount("api"),
+    backend: layerCount("backend") + layerCount("model"),
+    database: layerCount("database"),
+    directCalls: scene?.edges.filter((e) => e.kind === "import" || e.kind === "call").length ?? 0,
+    gaps: refusals.length + routeNodes.length,
+    diagnostics: report?.diagnostics.length ?? 0,
+  });
 
   const phase = status?.phase ?? "idle";
 
@@ -763,6 +891,15 @@ export default function BrowserApp() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               // Enter takes the best match, as the first row of the list.
+              const results = arch.current.results;
+              if (results !== null) {
+                const best = firstResult(results);
+                if (e.key === "Enter" && best !== undefined) {
+                  e.preventDefault();
+                  pickArchitecture(best);
+                }
+                return;
+              }
               const first = matches[0];
               if (e.key === "Enter" && first !== undefined) {
                 e.preventDefault();
@@ -772,7 +909,8 @@ export default function BrowserApp() {
             aria-describedby={query.trim() === "" ? undefined : "bx-search-count"}
             autoComplete="off"
           />
-          {matches.length > 0 && (
+          {archResults !== null && <ArchitectureSearchList results={archResults} onPick={pickArchitecture} where={(id) => where.get(id)} />}
+          {archResults === null && matches.length > 0 && (
             <ul className="bx-search-results" role="listbox" aria-label="Matching symbols">
               {matches.map((m) => (
                 <li key={m.id}>
@@ -793,7 +931,7 @@ export default function BrowserApp() {
               </li>
             </ul>
           )}
-          {query.trim() !== "" && matches.length === 0 && (
+          {archResults === null && query.trim() !== "" && matches.length === 0 && (
             <p className="bx-search-results bx-search-none" id="bx-search-count" role="status">
               No part of the map is named like that.
             </p>
@@ -801,12 +939,16 @@ export default function BrowserApp() {
         </div>
         <div className="bx-controls" role="group" aria-label="Graph controls">
           <button type="button" className="bx-icon-button" aria-label="Zoom in"
-            onClick={() => void sigma.current?.getCamera().animatedZoom({ duration: 200 })}>+</button>
+            onClick={() => view === "architecture"
+              ? arch.current.controller?.zoom("in")
+              : void sigma.current?.getCamera().animatedZoom({ duration: 200 })}>+</button>
           <button type="button" className="bx-icon-button" aria-label="Zoom out"
-            onClick={() => void sigma.current?.getCamera().animatedUnzoom({ duration: 200 })}>−</button>
+            onClick={() => view === "architecture"
+              ? arch.current.controller?.zoom("out")
+              : void sigma.current?.getCamera().animatedUnzoom({ duration: 200 })}>−</button>
           <button type="button" className="bx-icon-button" aria-label="Fit to view"
-            title="Fit to view: frame what this view is about" disabled={!showCanvas}
-            onClick={fitView}>⤢</button>
+            title="Fit to view: frame what this view is about" disabled={!showCanvas && view !== "architecture"}
+            onClick={() => (view === "architecture" ? arch.current.controller?.fit() : fitView())}>⤢</button>
           <button type="button" className="bx-icon-button" aria-label="Settings"
             aria-expanded={settingsOpen} onClick={() => setSettingsOpen((o) => !o)}>⚙</button>
         </div>
@@ -840,6 +982,9 @@ export default function BrowserApp() {
                 aria-current={view === item.id ? "page" : undefined}
                 onClick={() => {
                   overlaySeq.current += 1;
+                  // Choosing a view from the list shows all of it (R-9).
+                  setGapsScope(null);
+                  setDiagnosticsScope(null);
                   setView(item.id);
                 }}
               >
@@ -960,6 +1105,10 @@ export default function BrowserApp() {
           </section>
             }
           />
+        )}
+
+        {payload !== null && view === "architecture" && architecture !== null && (
+          <ArchitectureView controller={architecture} symbolLabel={architectureSymbol} onOpenFull={openFullQuery} />
         )}
 
         {payload !== null && scene !== null && showCanvas && (
@@ -1094,8 +1243,8 @@ export default function BrowserApp() {
         {payload !== null && report !== null && view === "unresolved" && (
           <GapsView
             report={report}
-            refusals={refusals}
-            routeNodes={routeNodes}
+            refusals={gapsScoped?.refusals ?? refusals}
+            routeNodes={gapsScoped?.routeNodes ?? routeNodes}
             onSource={(file, line) => void showSource(file, line)}
             canPreview={canPreview}
             onRouteNode={(id) => {
@@ -1103,6 +1252,20 @@ export default function BrowserApp() {
               void selectNode(id);
               window.setTimeout(() => focusNode(id), 50);
             }}
+            scope={
+              gapsScoped === null || scopeModel === null ? undefined : (
+                <ScopeBanner
+                  model={scopeModel}
+                  index={gapsScoped.index}
+                  shown={gapsScoped.refusals.length}
+                  total={refusals.length}
+                  noun="requests not connected"
+                  onClear={() => setGapsScope(null)}
+                  onLocate={locateGroup}
+                />
+              )
+            }
+            where={gapsScoped?.where}
           />
         )}
 
@@ -1111,12 +1274,37 @@ export default function BrowserApp() {
             report={report}
             onSource={(file, line) => void showSource(file, line)}
             canPreview={canPreview}
+            diagnostics={diagnosticsScoped?.diagnostics}
+            scope={
+              diagnosticsScoped === null || scopeModel === null ? undefined : (
+                <ScopeBanner
+                  model={scopeModel}
+                  index={diagnosticsScoped.index}
+                  shown={diagnosticsScoped.diagnostics.length}
+                  total={report.diagnostics.length}
+                  noun="diagnostics"
+                  onClear={() => setDiagnosticsScope(null)}
+                  onLocate={locateGroup}
+                />
+              )
+            }
+            where={diagnosticsScoped?.where}
           />
         )}
       </main>
 
       <aside className="bx-inspector" aria-label="Inspector" ref={inspector} tabIndex={-1}>
-        {selection.kind === "none" && (
+        {view === "architecture" && architecture !== null && (
+          <ArchitectureInspector
+            controller={architecture}
+            symbolLabel={architectureSymbol}
+            canPreview={canPreview}
+            onSource={(file, line) => void showSource(file, line)}
+            onOpenGaps={openGaps}
+            onOpenDiagnostics={openDiagnostics}
+          />
+        )}
+        {view !== "architecture" && selection.kind === "none" && (
           <div className="bx-inspector-empty">
             <h2>Details</h2>
             <p>Each dot on the map is a piece of code or a database table. Each line is a connection Cartograph can prove.</p>
@@ -1127,7 +1315,7 @@ export default function BrowserApp() {
         {inspectorError !== null && (
           <div className="bx-banner bx-banner-error" role="alert">{inspectorError}</div>
         )}
-        {selection.kind === "edge" && evidence !== null && (
+        {view !== "architecture" && selection.kind === "edge" && evidence !== null && (
           <>
             <div className="bx-plain">
               <p className="bx-eyebrow-dark">{plainEdge(evidence.kind).name}</p>
@@ -1151,7 +1339,7 @@ export default function BrowserApp() {
             </div>
           </>
         )}
-        {selection.kind === "node" && detail !== null && (
+        {view !== "architecture" && selection.kind === "node" && detail !== null && (
           <div className="bx-node">
             <h2>{detail.label}</h2>
             <p className="bx-plain-sentence">

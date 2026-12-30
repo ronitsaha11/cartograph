@@ -1,4 +1,4 @@
-//! R-4 of the Architecture Overview (ADR-0025, proposed): aggregate
+//! R-4 of the Architecture Overview (ADR-0025): aggregate
 //! relationships over a cut, their conservation, the test filter, the
 //! confidence histogram and the member query.
 //!
@@ -1371,7 +1371,7 @@ fn shuffled_insertion_changes_nothing_but_the_arbitrary_ids() {
 }
 
 // ---------------------------------------------------------------------------
-// R-6: the bounded aggregation API (`aggregate_within`, ADR-0025 proposed).
+// R-6: the bounded aggregation API (`aggregate_within`, ADR-0025).
 //
 // `aggregate()` and `aggregate_within()` share one loop, so comparing them
 // with each other cannot catch a change to that loop. Test 51 therefore pins

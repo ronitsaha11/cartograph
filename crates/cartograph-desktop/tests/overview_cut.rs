@@ -1,4 +1,4 @@
-//! R-4 of the Architecture Overview (ADR-0025, proposed): cuts, context
+//! R-4 of the Architecture Overview (ADR-0025): cuts, context
 //! summaries, aggregate ids, member pages and their refusals, through the
 //! session that real analyses produce.
 //!

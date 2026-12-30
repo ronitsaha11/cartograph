@@ -1,7 +1,7 @@
 //! The Architecture Overview's group tree: which group every node, request,
 //! diagnostic and read file belongs to, and what each group holds.
 //!
-//! **Experimental (ADR-0025, proposed; slice R-3).** Nothing here is
+//! **Experimental (ADR-0025; slice R-3).** Nothing here is
 //! serialised, and no client payload changes because it exists. The desktop
 //! session builds it only when asked to (`cartograph-desktop`, behind an
 //! explicit option) and keeps it beside the graph; the routes that will serve

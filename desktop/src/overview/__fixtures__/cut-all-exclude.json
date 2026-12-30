@@ -1,0 +1,1616 @@
+{
+  "analysis": 1,
+  "expanded": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "expandAll": true,
+  "tests": "exclude",
+  "elements": [
+    {
+      "type": "symbol",
+      "id": 0
+    },
+    {
+      "type": "symbol",
+      "id": 1
+    },
+    {
+      "type": "symbol",
+      "id": 2
+    },
+    {
+      "type": "symbol",
+      "id": 3
+    },
+    {
+      "type": "symbol",
+      "id": 4
+    },
+    {
+      "type": "symbol",
+      "id": 5
+    },
+    {
+      "type": "symbol",
+      "id": 6
+    },
+    {
+      "type": "symbol",
+      "id": 7
+    },
+    {
+      "type": "symbol",
+      "id": 8
+    },
+    {
+      "type": "symbol",
+      "id": 9
+    },
+    {
+      "type": "symbol",
+      "id": 10
+    },
+    {
+      "type": "symbol",
+      "id": 11
+    },
+    {
+      "type": "symbol",
+      "id": 12
+    },
+    {
+      "type": "symbol",
+      "id": 13
+    },
+    {
+      "type": "symbol",
+      "id": 14
+    }
+  ],
+  "contexts": [
+    {
+      "group": "/docs",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/services/billing/billing/views.py",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 0,
+        "py": 1,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/services/orders/orders/models.py",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 0,
+        "py": 1,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/services/orders/orders/views.py",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 0,
+        "py": 1,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/admin/src/broken.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/admin/src/legacy.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/admin/src/panel.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 2,
+          "test": 0,
+          "nonTest": 2,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/admin/src/views.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/shop/src/cart.test.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 1,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 1,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 1,
+          "test": 1,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/shop/src/cart.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 4,
+          "test": 0,
+          "nonTest": 4,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "group": "/web/shop/src/links.ts",
+      "filesRead": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesFailed": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "filesWithParts": {
+        "total": 1,
+        "test": 0,
+        "nonTest": 1,
+        "unknown": 0
+      },
+      "filesWithDiagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      },
+      "languages": {
+        "ts": 1,
+        "py": 0,
+        "other": 0
+      },
+      "requests": {
+        "exact": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "strong": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "ambiguous": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "no-match": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        },
+        "unsupported": {
+          "total": 0,
+          "test": 0,
+          "nonTest": 0,
+          "unknown": 0
+        }
+      },
+      "diagnostics": {
+        "total": 0,
+        "test": 0,
+        "nonTest": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "call|n1|n14",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 1
+      },
+      "to": {
+        "type": "symbol",
+        "id": 14
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "call|n9|n0",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 9
+      },
+      "to": {
+        "type": "symbol",
+        "id": 0
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "call|n9|n2",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 9
+      },
+      "to": {
+        "type": "symbol",
+        "id": 2
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "call|n10|n5",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 10
+      },
+      "to": {
+        "type": "symbol",
+        "id": 5
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "call|n11|n0",
+      "kind": "call",
+      "from": {
+        "type": "symbol",
+        "id": 11
+      },
+      "to": {
+        "type": "symbol",
+        "id": 0
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "static-import-resolution",
+          "value": 0.9,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n0|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 0
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n2|n3",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 2
+      },
+      "to": {
+        "type": "symbol",
+        "id": 3
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n5|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 5
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "count": 2,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 2,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 2
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n6|n7",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 6
+      },
+      "to": {
+        "type": "symbol",
+        "id": 7
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.64000005,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "http-call|n8|n3",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 8
+      },
+      "to": {
+        "type": "symbol",
+        "id": 3
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "route-matcher",
+          "value": 0.78400004,
+          "deterministic": true,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "orm-access|n1|n12",
+      "kind": "orm-access",
+      "from": {
+        "type": "symbol",
+        "id": 1
+      },
+      "to": {
+        "type": "symbol",
+        "id": 12
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "orm-access|n7|n12",
+      "kind": "orm-access",
+      "from": {
+        "type": "symbol",
+        "id": 7
+      },
+      "to": {
+        "type": "symbol",
+        "id": 12
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "orm-access|n14|n12",
+      "kind": "orm-access",
+      "from": {
+        "type": "symbol",
+        "id": 14
+      },
+      "to": {
+        "type": "symbol",
+        "id": 12
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 1,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": true
+    },
+    {
+      "id": "queries|n12|n13",
+      "kind": "queries",
+      "from": {
+        "type": "symbol",
+        "id": 12
+      },
+      "to": {
+        "type": "symbol",
+        "id": 13
+      },
+      "count": 1,
+      "hidden": 0,
+      "testInvolved": 0,
+      "classes": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 1,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 0,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "distinctSources": 1,
+      "distinctTargets": 1,
+      "distinctPairs": 1,
+      "confidence": [
+        {
+          "provenance": "orm-resolution",
+          "value": 0.8,
+          "deterministic": false,
+          "count": 1
+        }
+      ],
+      "direct": true
+    }
+  ],
+  "hiddenRelationships": [
+    {
+      "id": "http-call|n4|n1",
+      "kind": "http-call",
+      "from": {
+        "type": "symbol",
+        "id": 4
+      },
+      "to": {
+        "type": "symbol",
+        "id": 1
+      },
+      "hidden": 1,
+      "hiddenClasses": {
+        "test>test": 0,
+        "test>non-test": 1,
+        "test>unknown": 0,
+        "non-test>test": 0,
+        "non-test>non-test": 0,
+        "non-test>unknown": 0,
+        "unknown>test": 0,
+        "unknown>non-test": 0,
+        "unknown>unknown": 0
+      },
+      "reason": "test-filter"
+    }
+  ],
+  "summary": {
+    "perKind": [
+      {
+        "kind": "call",
+        "total": 5,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 5,
+        "internal": 0
+      },
+      {
+        "kind": "http-call",
+        "total": 7,
+        "testInvolved": 1,
+        "excluded": 1,
+        "aggregated": 6,
+        "internal": 0
+      },
+      {
+        "kind": "orm-access",
+        "total": 3,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 3,
+        "internal": 0
+      },
+      {
+        "kind": "queries",
+        "total": 1,
+        "testInvolved": 0,
+        "excluded": 0,
+        "aggregated": 1,
+        "internal": 0
+      }
+    ],
+    "internal": []
+  }
+}

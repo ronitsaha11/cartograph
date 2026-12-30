@@ -1,0 +1,67 @@
+{
+  "invalidCut": {
+    "status": 400,
+    "retryAfter": null,
+    "body": {
+      "kind": "invalidCut",
+      "message": "Group 20 is expanded, but the group containing it is not.",
+      "hint": "Expand a group only after expanding every group above it."
+    }
+  },
+  "unknownGroup": {
+    "status": 404,
+    "retryAfter": null,
+    "body": {
+      "kind": "unknownGroup",
+      "message": "Group 9999 is not part of this analysis.",
+      "hint": "Open the Architecture Overview again for the current analysis."
+    }
+  },
+  "membersBeyondTotal": {
+    "status": 400,
+    "retryAfter": null,
+    "body": {
+      "kind": "invalidMembersQuery",
+      "message": "The page starts at 9999, beyond the 5 matching relationships."
+    }
+  },
+  "membersOverLimit": {
+    "status": 400,
+    "retryAfter": null,
+    "body": {
+      "kind": "invalidMembersQuery",
+      "message": "A page holds between 1 and 500 rows; 501 were asked for."
+    }
+  },
+  "selectionTooLong": {
+    "status": 400,
+    "retryAfter": null,
+    "body": {
+      "kind": "selection-too-long",
+      "message": "This selection lists 6,200 expanded groups (12,451 bytes). One request can carry 12,288 bytes: about 6,118 groups of this size.",
+      "hint": "Collapse some groups and try again.",
+      "targetLimit": {
+        "targetBytes": 12451,
+        "maxTargetBytes": 12288,
+        "expandedGroups": 6200
+      }
+    }
+  },
+  "staleSelection": {
+    "status": 409,
+    "retryAfter": null,
+    "body": {
+      "kind": "staleSelection",
+      "message": "That view belongs to an earlier analysis.",
+      "hint": "Open the Architecture Overview again for the current analysis."
+    }
+  },
+  "badRequest": {
+    "status": 400,
+    "retryAfter": null,
+    "body": {
+      "kind": "bad-request",
+      "message": "tests must be include or exclude."
+    }
+  }
+}

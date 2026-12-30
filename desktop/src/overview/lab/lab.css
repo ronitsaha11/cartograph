@@ -1,0 +1,97 @@
+/* The overview harness's layout (R-7). The readout sits beside the canvas,
+   never over it. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #0f1115;
+  color: #e6e8ec;
+  font: 13px ui-sans-serif, system-ui, sans-serif;
+}
+.ov-lab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ov-lab-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #262b35;
+}
+.ov-lab-bar form {
+  display: flex;
+  gap: 4px;
+}
+.ov-lab-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.ov-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.ov-lab-side {
+  width: 360px;
+  overflow: auto;
+  padding: 8px 12px;
+  border-left: 1px solid #262b35;
+}
+.ov-lab-side h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #8d93a0;
+  margin: 16px 0 4px;
+}
+.ov-readout table {
+  border-collapse: collapse;
+  margin: 6px 0;
+}
+.ov-readout caption {
+  text-align: left;
+  color: #8d93a0;
+}
+.ov-readout th,
+.ov-readout td {
+  padding: 1px 8px 1px 0;
+  text-align: left;
+  font-weight: normal;
+}
+.ov-note {
+  color: #8d93a0;
+}
+#bench-result {
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 30%;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  border-top: 1px solid #262b35;
+}
+/* Narrow screens: the readout goes below the canvas, still never over it. */
+@media (max-width: 800px) {
+  .ov-lab-bar {
+    flex-wrap: wrap;
+  }
+  .ov-lab-main {
+    flex-direction: column;
+  }
+  .ov-canvas {
+    height: auto;
+    min-height: 0;
+  }
+  .ov-lab-side {
+    width: auto;
+    height: 35%;
+    border-left: none;
+    border-top: 1px solid #262b35;
+  }
+}

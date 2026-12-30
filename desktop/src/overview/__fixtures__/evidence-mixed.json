@@ -1,0 +1,327 @@
+{
+  "0": {
+    "analysis": 1,
+    "edge": 0,
+    "kind": "http-call",
+    "source": {
+      "id": 0,
+      "label": "showOrders",
+      "kind": "function"
+    },
+    "target": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/orders/ matched GET /api/orders/ at services/orders/orders/views.py:7 (list_orders); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/admin/src/panel.ts",
+      "line": 2,
+      "column": null
+    }
+  },
+  "1": {
+    "analysis": 1,
+    "edge": 1,
+    "kind": "http-call",
+    "source": {
+      "id": 2,
+      "label": "showInvoices",
+      "kind": "function"
+    },
+    "target": {
+      "id": 3,
+      "label": "list_invoices",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/invoices/ matched GET /api/invoices/ at services/billing/billing/views.py:6 (list_invoices); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/admin/src/panel.ts",
+      "line": 5,
+      "column": null
+    }
+  },
+  "2": {
+    "analysis": 1,
+    "edge": 2,
+    "kind": "http-call",
+    "source": {
+      "id": 4,
+      "label": "probeCart",
+      "kind": "function"
+    },
+    "target": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/orders/ matched GET /api/orders/ at services/orders/orders/views.py:7 (list_orders); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/shop/src/cart.test.ts",
+      "line": 2,
+      "column": null
+    }
+  },
+  "3": {
+    "analysis": 1,
+    "edge": 3,
+    "kind": "http-call",
+    "source": {
+      "id": 5,
+      "label": "loadCart",
+      "kind": "function"
+    },
+    "target": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/orders/ matched GET /api/orders/ at services/orders/orders/views.py:7 (list_orders); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/shop/src/cart.ts",
+      "line": 2,
+      "column": null
+    }
+  },
+  "4": {
+    "analysis": 1,
+    "edge": 4,
+    "kind": "http-call",
+    "source": {
+      "id": 5,
+      "label": "loadCart",
+      "kind": "function"
+    },
+    "target": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/orders/ matched GET /api/orders/ at services/orders/orders/views.py:7 (list_orders); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/shop/src/cart.ts",
+      "line": 3,
+      "column": null
+    }
+  },
+  "5": {
+    "analysis": 1,
+    "edge": 5,
+    "kind": "http-call",
+    "source": {
+      "id": 6,
+      "label": "loadOrder",
+      "kind": "function"
+    },
+    "target": {
+      "id": 7,
+      "label": "get_order",
+      "kind": "function"
+    },
+    "confidence": 0.64000005,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/orders/{*}/ matched GET /api/orders/{order_id}/ at services/orders/orders/views.py:13 (get_order); client declared no method; 2 static segment(s) equal; client value(s) at position(s) 2 not determined",
+    "location": {
+      "file": "web/shop/src/cart.ts",
+      "line": 6,
+      "column": null
+    }
+  },
+  "6": {
+    "analysis": 1,
+    "edge": 6,
+    "kind": "http-call",
+    "source": {
+      "id": 8,
+      "label": "loadInvoices",
+      "kind": "function"
+    },
+    "target": {
+      "id": 3,
+      "label": "list_invoices",
+      "kind": "function"
+    },
+    "confidence": 0.78400004,
+    "calibrated": false,
+    "provenance": "route-matcher",
+    "deterministic": true,
+    "evidence": "UNKNOWN /api/invoices/ matched GET /api/invoices/ at services/billing/billing/views.py:6 (list_invoices); client declared no method; every path segment static and equal",
+    "location": {
+      "file": "web/shop/src/cart.ts",
+      "line": 9,
+      "column": null
+    }
+  },
+  "9": {
+    "analysis": 1,
+    "edge": 9,
+    "kind": "call",
+    "source": {
+      "id": 10,
+      "label": "showCart",
+      "kind": "function"
+    },
+    "target": {
+      "id": 5,
+      "label": "loadCart",
+      "kind": "function"
+    },
+    "confidence": 0.9,
+    "calibrated": false,
+    "provenance": "static-import-resolution",
+    "deterministic": true,
+    "evidence": "showCart calls loadCart declared at web/shop/src/cart.ts:1, which issues an HTTP request",
+    "location": {
+      "file": "web/admin/src/views.ts",
+      "line": 4,
+      "column": null
+    }
+  },
+  "10": {
+    "analysis": 1,
+    "edge": 10,
+    "kind": "call",
+    "source": {
+      "id": 11,
+      "label": "openAdmin",
+      "kind": "function"
+    },
+    "target": {
+      "id": 0,
+      "label": "showOrders",
+      "kind": "function"
+    },
+    "confidence": 0.9,
+    "calibrated": false,
+    "provenance": "static-import-resolution",
+    "deterministic": true,
+    "evidence": "openAdmin calls showOrders declared at web/admin/src/panel.ts:1, which issues an HTTP request",
+    "location": {
+      "file": "web/shop/src/links.ts",
+      "line": 4,
+      "column": null
+    }
+  },
+  "11": {
+    "analysis": 1,
+    "edge": 11,
+    "kind": "queries",
+    "source": {
+      "id": 12,
+      "label": "Order",
+      "kind": "class"
+    },
+    "target": {
+      "id": 13,
+      "label": "orders",
+      "kind": "table"
+    },
+    "confidence": 0.8,
+    "calibrated": false,
+    "provenance": "orm-resolution",
+    "deterministic": false,
+    "evidence": "Order maps to table \"orders\"; db_table = \"orders\"",
+    "location": {
+      "file": "services/orders/orders/models.py",
+      "line": 4,
+      "column": null
+    }
+  },
+  "13": {
+    "analysis": 1,
+    "edge": 13,
+    "kind": "orm-access",
+    "source": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "target": {
+      "id": 12,
+      "label": "Order",
+      "kind": "class"
+    },
+    "confidence": 0.8,
+    "calibrated": false,
+    "provenance": "orm-resolution",
+    "deterministic": false,
+    "evidence": "Order.objects.all(...) in list_orders at services/orders/orders/views.py:10",
+    "location": {
+      "file": "services/orders/orders/views.py",
+      "line": 10,
+      "column": null
+    }
+  },
+  "14": {
+    "analysis": 1,
+    "edge": 14,
+    "kind": "orm-access",
+    "source": {
+      "id": 7,
+      "label": "get_order",
+      "kind": "function"
+    },
+    "target": {
+      "id": 12,
+      "label": "Order",
+      "kind": "class"
+    },
+    "confidence": 0.8,
+    "calibrated": false,
+    "provenance": "orm-resolution",
+    "deterministic": false,
+    "evidence": "Order.objects.get(...) in get_order at services/orders/orders/views.py:15",
+    "location": {
+      "file": "services/orders/orders/views.py",
+      "line": 15,
+      "column": null
+    }
+  },
+  "15": {
+    "analysis": 1,
+    "edge": 15,
+    "kind": "call",
+    "source": {
+      "id": 1,
+      "label": "list_orders",
+      "kind": "function"
+    },
+    "target": {
+      "id": 14,
+      "label": "recent_orders",
+      "kind": "function"
+    },
+    "confidence": 0.9,
+    "calibrated": false,
+    "provenance": "static-import-resolution",
+    "deterministic": true,
+    "evidence": "list_orders calls recent_orders, declared at services/orders/orders/models.py:9 via `from orders.models import recent_orders`, which uses a model through the ORM",
+    "location": {
+      "file": "services/orders/orders/views.py",
+      "line": 9,
+      "column": null
+    }
+  }
+}
